@@ -1,0 +1,2402 @@
+[
+ {
+  "merchant_id": "M-001",
+  "name": "Hanout Tanger 001",
+  "city": "Tanger",
+  "category": "grocery",
+  "latitude": 35.733989,
+  "longitude": -5.870046
+ },
+ {
+  "merchant_id": "M-002",
+  "name": "Cafe Casablanca 002",
+  "city": "Casablanca",
+  "category": "restaurant",
+  "latitude": 33.582149,
+  "longitude": -7.636622
+ },
+ {
+  "merchant_id": "M-003",
+  "name": "Epicerie Casablanca 003",
+  "city": "Casablanca",
+  "category": "grocery",
+  "latitude": 33.579225,
+  "longitude": -7.568198
+ },
+ {
+  "merchant_id": "M-004",
+  "name": "Station Total Tanger 004",
+  "city": "Tanger",
+  "category": "fuel",
+  "latitude": 35.768427,
+  "longitude": -5.803057
+ },
+ {
+  "merchant_id": "M-005",
+  "name": "Pharmacie Casablanca 005",
+  "city": "Casablanca",
+  "category": "pharmacy",
+  "latitude": 33.557125,
+  "longitude": -7.624252
+ },
+ {
+  "merchant_id": "M-006",
+  "name": "Station Afriquia Kenitra 006",
+  "city": "Kenitra",
+  "category": "fuel",
+  "latitude": 34.248993,
+  "longitude": -6.594302
+ },
+ {
+  "merchant_id": "M-007",
+  "name": "Epicerie Rabat 007",
+  "city": "Rabat",
+  "category": "grocery",
+  "latitude": 34.043873,
+  "longitude": -6.837977
+ },
+ {
+  "merchant_id": "M-008",
+  "name": "Station Petrom Tetouan 008",
+  "city": "Tetouan",
+  "category": "fuel",
+  "latitude": 35.568218,
+  "longitude": -5.349736
+ },
+ {
+  "merchant_id": "M-009",
+  "name": "Station Afriquia Oujda 009",
+  "city": "Oujda",
+  "category": "fuel",
+  "latitude": 34.701857,
+  "longitude": -1.954018
+ },
+ {
+  "merchant_id": "M-010",
+  "name": "Epicerie Casablanca 010",
+  "city": "Casablanca",
+  "category": "grocery",
+  "latitude": 33.608632,
+  "longitude": -7.553152
+ },
+ {
+  "merchant_id": "M-011",
+  "name": "Recharge Shop Rabat 011",
+  "city": "Rabat",
+  "category": "telecom",
+  "latitude": 33.987165,
+  "longitude": -6.856073
+ },
+ {
+  "merchant_id": "M-012",
+  "name": "Cafe Tanger 012",
+  "city": "Tanger",
+  "category": "restaurant",
+  "latitude": 35.770413,
+  "longitude": -5.866886
+ },
+ {
+  "merchant_id": "M-013",
+  "name": "Supermarche Agadir 013",
+  "city": "Agadir",
+  "category": "grocery",
+  "latitude": 30.404795,
+  "longitude": -9.555561
+ },
+ {
+  "merchant_id": "M-014",
+  "name": "Hanout Tanger 014",
+  "city": "Tanger",
+  "category": "grocery",
+  "latitude": 35.793785,
+  "longitude": -5.8064
+ },
+ {
+  "merchant_id": "M-015",
+  "name": "Hanout Casablanca 015",
+  "city": "Casablanca",
+  "category": "grocery",
+  "latitude": 33.563216,
+  "longitude": -7.633181
+ },
+ {
+  "merchant_id": "M-016",
+  "name": "Snack Kenitra 016",
+  "city": "Kenitra",
+  "category": "restaurant",
+  "latitude": 34.232263,
+  "longitude": -6.580277
+ },
+ {
+  "merchant_id": "M-017",
+  "name": "Restaurant Oujda 017",
+  "city": "Oujda",
+  "category": "restaurant",
+  "latitude": 34.657888,
+  "longitude": -1.933937
+ },
+ {
+  "merchant_id": "M-018",
+  "name": "Supermarche Fes 018",
+  "city": "Fes",
+  "category": "grocery",
+  "latitude": 34.072882,
+  "longitude": -5.01036
+ },
+ {
+  "merchant_id": "M-019",
+  "name": "Marketplace Casablanca 019",
+  "city": "Casablanca",
+  "category": "e-commerce",
+  "latitude": 33.532191,
+  "longitude": -7.635088
+ },
+ {
+  "merchant_id": "M-020",
+  "name": "Pizzeria Casablanca 020",
+  "city": "Casablanca",
+  "category": "restaurant",
+  "latitude": 33.582741,
+  "longitude": -7.601323
+ },
+ {
+  "merchant_id": "M-021",
+  "name": "Recharge Shop Fes 021",
+  "city": "Fes",
+  "category": "telecom",
+  "latitude": 34.080208,
+  "longitude": -4.964222
+ },
+ {
+  "merchant_id": "M-022",
+  "name": "Snack Casablanca 022",
+  "city": "Casablanca",
+  "category": "restaurant",
+  "latitude": 33.59996,
+  "longitude": -7.605782
+ },
+ {
+  "merchant_id": "M-023",
+  "name": "Epicerie Casablanca 023",
+  "city": "Casablanca",
+  "category": "grocery",
+  "latitude": 33.618482,
+  "longitude": -7.552215
+ },
+ {
+  "merchant_id": "M-024",
+  "name": "Boutique Telecom Casablanca 024",
+  "city": "Casablanca",
+  "category": "telecom",
+  "latitude": 33.573868,
+  "longitude": -7.629159
+ },
+ {
+  "merchant_id": "M-025",
+  "name": "Pharmacie Fes 025",
+  "city": "Fes",
+  "category": "pharmacy",
+  "latitude": 33.998384,
+  "longitude": -4.974049
+ },
+ {
+  "merchant_id": "M-026",
+  "name": "Cafe Fes 026",
+  "city": "Fes",
+  "category": "restaurant",
+  "latitude": 34.042994,
+  "longitude": -5.001439
+ },
+ {
+  "merchant_id": "M-027",
+  "name": "Station Total Casablanca 027",
+  "city": "Casablanca",
+  "category": "fuel",
+  "latitude": 33.547045,
+  "longitude": -7.615713
+ },
+ {
+  "merchant_id": "M-028",
+  "name": "Supermarche Fes 028",
+  "city": "Fes",
+  "category": "grocery",
+  "latitude": 34.064702,
+  "longitude": -4.952502
+ },
+ {
+  "merchant_id": "M-029",
+  "name": "Supermarche Marrakech 029",
+  "city": "Marrakech",
+  "category": "grocery",
+  "latitude": 31.674185,
+  "longitude": -8.014587
+ },
+ {
+  "merchant_id": "M-030",
+  "name": "Restaurant Marrakech 030",
+  "city": "Marrakech",
+  "category": "restaurant",
+  "latitude": 31.672391,
+  "longitude": -7.955573
+ },
+ {
+  "merchant_id": "M-031",
+  "name": "Pizzeria Tanger 031",
+  "city": "Tanger",
+  "category": "restaurant",
+  "latitude": 35.809015,
+  "longitude": -5.819012
+ },
+ {
+  "merchant_id": "M-032",
+  "name": "Boutique Telecom Marrakech 032",
+  "city": "Marrakech",
+  "category": "telecom",
+  "latitude": 31.604291,
+  "longitude": -8.024697
+ },
+ {
+  "merchant_id": "M-033",
+  "name": "Restaurant Casablanca 033",
+  "city": "Casablanca",
+  "category": "restaurant",
+  "latitude": 33.523819,
+  "longitude": -7.569016
+ },
+ {
+  "merchant_id": "M-034",
+  "name": "Epicerie Casablanca 034",
+  "city": "Casablanca",
+  "category": "grocery",
+  "latitude": 33.609064,
+  "longitude": -7.632714
+ },
+ {
+  "merchant_id": "M-035",
+  "name": "Restaurant Casablanca 035",
+  "city": "Casablanca",
+  "category": "restaurant",
+  "latitude": 33.577023,
+  "longitude": -7.567465
+ },
+ {
+  "merchant_id": "M-036",
+  "name": "Restaurant Oujda 036",
+  "city": "Oujda",
+  "category": "restaurant",
+  "latitude": 34.709862,
+  "longitude": -1.87785
+ },
+ {
+  "merchant_id": "M-037",
+  "name": "Supermarche Casablanca 037",
+  "city": "Casablanca",
+  "category": "grocery",
+  "latitude": 33.55853,
+  "longitude": -7.59869
+ },
+ {
+  "merchant_id": "M-038",
+  "name": "Epicerie Oujda 038",
+  "city": "Oujda",
+  "category": "grocery",
+  "latitude": 34.637461,
+  "longitude": -1.885779
+ },
+ {
+  "merchant_id": "M-039",
+  "name": "Marjane Express Meknes 039",
+  "city": "Meknes",
+  "category": "grocery",
+  "latitude": 33.862521,
+  "longitude": -5.552439
+ },
+ {
+  "merchant_id": "M-040",
+  "name": "Marjane Express Rabat 040",
+  "city": "Rabat",
+  "category": "grocery",
+  "latitude": 34.058349,
+  "longitude": -6.884062
+ },
+ {
+  "merchant_id": "M-041",
+  "name": "Pharmacie Meknes 041",
+  "city": "Meknes",
+  "category": "pharmacy",
+  "latitude": 33.848559,
+  "longitude": -5.497372
+ },
+ {
+  "merchant_id": "M-042",
+  "name": "Shop en ligne Meknes 042",
+  "city": "Meknes",
+  "category": "e-commerce",
+  "latitude": 33.860131,
+  "longitude": -5.548736
+ },
+ {
+  "merchant_id": "M-043",
+  "name": "Station Afriquia Casablanca 043",
+  "city": "Casablanca",
+  "category": "fuel",
+  "latitude": 33.539564,
+  "longitude": -7.639584
+ },
+ {
+  "merchant_id": "M-044",
+  "name": "Marketplace Rabat 044",
+  "city": "Rabat",
+  "category": "e-commerce",
+  "latitude": 33.999425,
+  "longitude": -6.821941
+ },
+ {
+  "merchant_id": "M-045",
+  "name": "Pizzeria Agadir 045",
+  "city": "Agadir",
+  "category": "restaurant",
+  "latitude": 30.39328,
+  "longitude": -9.618429
+ },
+ {
+  "merchant_id": "M-046",
+  "name": "Cafe Tetouan 046",
+  "city": "Tetouan",
+  "category": "restaurant",
+  "latitude": 35.613698,
+  "longitude": -5.406883
+ },
+ {
+  "merchant_id": "M-047",
+  "name": "Boutique Telecom Fes 047",
+  "city": "Fes",
+  "category": "telecom",
+  "latitude": 33.988788,
+  "longitude": -4.999517
+ },
+ {
+  "merchant_id": "M-048",
+  "name": "Epicerie Meknes 048",
+  "city": "Meknes",
+  "category": "grocery",
+  "latitude": 33.911021,
+  "longitude": -5.57378
+ },
+ {
+  "merchant_id": "M-049",
+  "name": "Pharmacie Casablanca 049",
+  "city": "Casablanca",
+  "category": "pharmacy",
+  "latitude": 33.580992,
+  "longitude": -7.635826
+ },
+ {
+  "merchant_id": "M-050",
+  "name": "Snack Casablanca 050",
+  "city": "Casablanca",
+  "category": "restaurant",
+  "latitude": 33.616571,
+  "longitude": -7.619374
+ },
+ {
+  "merchant_id": "M-051",
+  "name": "Supermarche Tanger 051",
+  "city": "Tanger",
+  "category": "grocery",
+  "latitude": 35.722588,
+  "longitude": -5.81945
+ },
+ {
+  "merchant_id": "M-052",
+  "name": "Shop en ligne Marrakech 052",
+  "city": "Marrakech",
+  "category": "e-commerce",
+  "latitude": 31.580432,
+  "longitude": -7.968984
+ },
+ {
+  "merchant_id": "M-053",
+  "name": "Marjane Express Fes 053",
+  "city": "Fes",
+  "category": "grocery",
+  "latitude": 34.033688,
+  "longitude": -5.037054
+ },
+ {
+  "merchant_id": "M-054",
+  "name": "Marjane Express Rabat 054",
+  "city": "Rabat",
+  "category": "grocery",
+  "latitude": 34.007853,
+  "longitude": -6.875825
+ },
+ {
+  "merchant_id": "M-055",
+  "name": "Cafe Meknes 055",
+  "city": "Meknes",
+  "category": "restaurant",
+  "latitude": 33.910286,
+  "longitude": -5.54184
+ },
+ {
+  "merchant_id": "M-056",
+  "name": "Marjane Express Kenitra 056",
+  "city": "Kenitra",
+  "category": "grocery",
+  "latitude": 34.237447,
+  "longitude": -6.541229
+ },
+ {
+  "merchant_id": "M-057",
+  "name": "Hanout Agadir 057",
+  "city": "Agadir",
+  "category": "grocery",
+  "latitude": 30.438283,
+  "longitude": -9.576339
+ },
+ {
+  "merchant_id": "M-058",
+  "name": "Snack Casablanca 058",
+  "city": "Casablanca",
+  "category": "restaurant",
+  "latitude": 33.573641,
+  "longitude": -7.614688
+ },
+ {
+  "merchant_id": "M-059",
+  "name": "Supermarche Kenitra 059",
+  "city": "Kenitra",
+  "category": "grocery",
+  "latitude": 34.293935,
+  "longitude": -6.625791
+ },
+ {
+  "merchant_id": "M-060",
+  "name": "Hanout Rabat 060",
+  "city": "Rabat",
+  "category": "grocery",
+  "latitude": 33.987058,
+  "longitude": -6.847416
+ },
+ {
+  "merchant_id": "M-061",
+  "name": "Cafe Tanger 061",
+  "city": "Tanger",
+  "category": "restaurant",
+  "latitude": 35.717024,
+  "longitude": -5.795689
+ },
+ {
+  "merchant_id": "M-062",
+  "name": "Recharge Shop Oujda 062",
+  "city": "Oujda",
+  "category": "telecom",
+  "latitude": 34.689651,
+  "longitude": -1.943791
+ },
+ {
+  "merchant_id": "M-063",
+  "name": "Station Afriquia Casablanca 063",
+  "city": "Casablanca",
+  "category": "fuel",
+  "latitude": 33.612992,
+  "longitude": -7.618792
+ },
+ {
+  "merchant_id": "M-064",
+  "name": "Supermarche Casablanca 064",
+  "city": "Casablanca",
+  "category": "grocery",
+  "latitude": 33.620484,
+  "longitude": -7.564852
+ },
+ {
+  "merchant_id": "M-065",
+  "name": "Marjane Express Kenitra 065",
+  "city": "Kenitra",
+  "category": "grocery",
+  "latitude": 34.308621,
+  "longitude": -6.549123
+ },
+ {
+  "merchant_id": "M-066",
+  "name": "Hanout Oujda 066",
+  "city": "Oujda",
+  "category": "grocery",
+  "latitude": 34.709639,
+  "longitude": -1.917429
+ },
+ {
+  "merchant_id": "M-067",
+  "name": "Restaurant Tanger 067",
+  "city": "Tanger",
+  "category": "restaurant",
+  "latitude": 35.736181,
+  "longitude": -5.805263
+ },
+ {
+  "merchant_id": "M-068",
+  "name": "Pharmacie Casablanca 068",
+  "city": "Casablanca",
+  "category": "pharmacy",
+  "latitude": 33.545343,
+  "longitude": -7.558141
+ },
+ {
+  "merchant_id": "M-069",
+  "name": "Station Afriquia Marrakech 069",
+  "city": "Marrakech",
+  "category": "fuel",
+  "latitude": 31.601792,
+  "longitude": -7.965097
+ },
+ {
+  "merchant_id": "M-070",
+  "name": "Epicerie Rabat 070",
+  "city": "Rabat",
+  "category": "grocery",
+  "latitude": 34.067589,
+  "longitude": -6.863688
+ },
+ {
+  "merchant_id": "M-071",
+  "name": "Station Petrom Tanger 071",
+  "city": "Tanger",
+  "category": "fuel",
+  "latitude": 35.742615,
+  "longitude": -5.88124
+ },
+ {
+  "merchant_id": "M-072",
+  "name": "Hanout Oujda 072",
+  "city": "Oujda",
+  "category": "grocery",
+  "latitude": 34.635226,
+  "longitude": -1.898943
+ },
+ {
+  "merchant_id": "M-073",
+  "name": "Pizzeria Rabat 073",
+  "city": "Rabat",
+  "category": "restaurant",
+  "latitude": 34.031521,
+  "longitude": -6.840458
+ },
+ {
+  "merchant_id": "M-074",
+  "name": "Snack Rabat 074",
+  "city": "Rabat",
+  "category": "restaurant",
+  "latitude": 33.975339,
+  "longitude": -6.847994
+ },
+ {
+  "merchant_id": "M-075",
+  "name": "Pharmacie Marrakech 075",
+  "city": "Marrakech",
+  "category": "pharmacy",
+  "latitude": 31.615922,
+  "longitude": -8.024103
+ },
+ {
+  "merchant_id": "M-076",
+  "name": "Station Total Tanger 076",
+  "city": "Tanger",
+  "category": "fuel",
+  "latitude": 35.775839,
+  "longitude": -5.871537
+ },
+ {
+  "merchant_id": "M-077",
+  "name": "Recharge Shop Oujda 077",
+  "city": "Oujda",
+  "category": "telecom",
+  "latitude": 34.664018,
+  "longitude": -1.888879
+ },
+ {
+  "merchant_id": "M-078",
+  "name": "Supermarche Fes 078",
+  "city": "Fes",
+  "category": "grocery",
+  "latitude": 34.050832,
+  "longitude": -4.960019
+ },
+ {
+  "merchant_id": "M-079",
+  "name": "Station Petrom Fes 079",
+  "city": "Fes",
+  "category": "fuel",
+  "latitude": 34.066473,
+  "longitude": -5.019913
+ },
+ {
+  "merchant_id": "M-080",
+  "name": "Snack Casablanca 080",
+  "city": "Casablanca",
+  "category": "restaurant",
+  "latitude": 33.569599,
+  "longitude": -7.595584
+ },
+ {
+  "merchant_id": "M-081",
+  "name": "Boutique Telecom Casablanca 081",
+  "city": "Casablanca",
+  "category": "telecom",
+  "latitude": 33.588985,
+  "longitude": -7.611421
+ },
+ {
+  "merchant_id": "M-082",
+  "name": "Cafe Tanger 082",
+  "city": "Tanger",
+  "category": "restaurant",
+  "latitude": 35.791342,
+  "longitude": -5.808886
+ },
+ {
+  "merchant_id": "M-083",
+  "name": "Marjane Express Tanger 083",
+  "city": "Tanger",
+  "category": "grocery",
+  "latitude": 35.724235,
+  "longitude": -5.879379
+ },
+ {
+  "merchant_id": "M-084",
+  "name": "Cafe Tetouan 084",
+  "city": "Tetouan",
+  "category": "restaurant",
+  "latitude": 35.584442,
+  "longitude": -5.323986
+ },
+ {
+  "merchant_id": "M-085",
+  "name": "Pizzeria Fes 085",
+  "city": "Fes",
+  "category": "restaurant",
+  "latitude": 34.032538,
+  "longitude": -5.025902
+ },
+ {
+  "merchant_id": "M-086",
+  "name": "Epicerie Tanger 086",
+  "city": "Tanger",
+  "category": "grocery",
+  "latitude": 35.787342,
+  "longitude": -5.862116
+ },
+ {
+  "merchant_id": "M-087",
+  "name": "Pizzeria Meknes 087",
+  "city": "Meknes",
+  "category": "restaurant",
+  "latitude": 33.848522,
+  "longitude": -5.57238
+ },
+ {
+  "merchant_id": "M-088",
+  "name": "Recharge Shop Meknes 088",
+  "city": "Meknes",
+  "category": "telecom",
+  "latitude": 33.910258,
+  "longitude": -5.498511
+ },
+ {
+  "merchant_id": "M-089",
+  "name": "Marketplace Fes 089",
+  "city": "Fes",
+  "category": "e-commerce",
+  "latitude": 34.044365,
+  "longitude": -4.978373
+ },
+ {
+  "merchant_id": "M-090",
+  "name": "Pharmacie Marrakech 090",
+  "city": "Marrakech",
+  "category": "pharmacy",
+  "latitude": 31.669221,
+  "longitude": -7.956734
+ },
+ {
+  "merchant_id": "M-091",
+  "name": "Marjane Express Marrakech 091",
+  "city": "Marrakech",
+  "category": "grocery",
+  "latitude": 31.663486,
+  "longitude": -8.003369
+ },
+ {
+  "merchant_id": "M-092",
+  "name": "Boutique Telecom Agadir 092",
+  "city": "Agadir",
+  "category": "telecom",
+  "latitude": 30.40526,
+  "longitude": -9.640352
+ },
+ {
+  "merchant_id": "M-093",
+  "name": "Hanout Casablanca 093",
+  "city": "Casablanca",
+  "category": "grocery",
+  "latitude": 33.612403,
+  "longitude": -7.631742
+ },
+ {
+  "merchant_id": "M-094",
+  "name": "Station Afriquia Casablanca 094",
+  "city": "Casablanca",
+  "category": "fuel",
+  "latitude": 33.593742,
+  "longitude": -7.633377
+ },
+ {
+  "merchant_id": "M-095",
+  "name": "Recharge Shop Rabat 095",
+  "city": "Rabat",
+  "category": "telecom",
+  "latitude": 33.977127,
+  "longitude": -6.808311
+ },
+ {
+  "merchant_id": "M-096",
+  "name": "Cafe Rabat 096",
+  "city": "Rabat",
+  "category": "restaurant",
+  "latitude": 34.056573,
+  "longitude": -6.815041
+ },
+ {
+  "merchant_id": "M-097",
+  "name": "Hanout Rabat 097",
+  "city": "Rabat",
+  "category": "grocery",
+  "latitude": 34.000761,
+  "longitude": -6.852601
+ },
+ {
+  "merchant_id": "M-098",
+  "name": "Pharmacie Oujda 098",
+  "city": "Oujda",
+  "category": "pharmacy",
+  "latitude": 34.680223,
+  "longitude": -1.931306
+ },
+ {
+  "merchant_id": "M-099",
+  "name": "Station Petrom Marrakech 099",
+  "city": "Marrakech",
+  "category": "fuel",
+  "latitude": 31.647414,
+  "longitude": -7.990668
+ },
+ {
+  "merchant_id": "M-100",
+  "name": "Boutique Telecom Casablanca 100",
+  "city": "Casablanca",
+  "category": "telecom",
+  "latitude": 33.621172,
+  "longitude": -7.586388
+ },
+ {
+  "merchant_id": "M-101",
+  "name": "Cafe Oujda 101",
+  "city": "Oujda",
+  "category": "restaurant",
+  "latitude": 34.639795,
+  "longitude": -1.915739
+ },
+ {
+  "merchant_id": "M-102",
+  "name": "Hanout Oujda 102",
+  "city": "Oujda",
+  "category": "grocery",
+  "latitude": 34.66931,
+  "longitude": -1.937434
+ },
+ {
+  "merchant_id": "M-103",
+  "name": "Pizzeria Rabat 103",
+  "city": "Rabat",
+  "category": "restaurant",
+  "latitude": 33.998726,
+  "longitude": -6.79648
+ },
+ {
+  "merchant_id": "M-104",
+  "name": "Pharmacie Rabat 104",
+  "city": "Rabat",
+  "category": "pharmacy",
+  "latitude": 33.972838,
+  "longitude": -6.837658
+ },
+ {
+  "merchant_id": "M-105",
+  "name": "Station Petrom Tetouan 105",
+  "city": "Tetouan",
+  "category": "fuel",
+  "latitude": 35.545762,
+  "longitude": -5.316871
+ },
+ {
+  "merchant_id": "M-106",
+  "name": "Marjane Express Casablanca 106",
+  "city": "Casablanca",
+  "category": "grocery",
+  "latitude": 33.543036,
+  "longitude": -7.637762
+ },
+ {
+  "merchant_id": "M-107",
+  "name": "Epicerie Casablanca 107",
+  "city": "Casablanca",
+  "category": "grocery",
+  "latitude": 33.579497,
+  "longitude": -7.618004
+ },
+ {
+  "merchant_id": "M-108",
+  "name": "Restaurant Tanger 108",
+  "city": "Tanger",
+  "category": "restaurant",
+  "latitude": 35.770089,
+  "longitude": -5.787627
+ },
+ {
+  "merchant_id": "M-109",
+  "name": "Restaurant Tanger 109",
+  "city": "Tanger",
+  "category": "restaurant",
+  "latitude": 35.805972,
+  "longitude": -5.87319
+ },
+ {
+  "merchant_id": "M-110",
+  "name": "Station Petrom Casablanca 110",
+  "city": "Casablanca",
+  "category": "fuel",
+  "latitude": 33.613903,
+  "longitude": -7.602269
+ },
+ {
+  "merchant_id": "M-111",
+  "name": "Marjane Express Kenitra 111",
+  "city": "Kenitra",
+  "category": "grocery",
+  "latitude": 34.22119,
+  "longitude": -6.552952
+ },
+ {
+  "merchant_id": "M-112",
+  "name": "Cafe Meknes 112",
+  "city": "Meknes",
+  "category": "restaurant",
+  "latitude": 33.923123,
+  "longitude": -5.540707
+ },
+ {
+  "merchant_id": "M-113",
+  "name": "Recharge Shop Casablanca 113",
+  "city": "Casablanca",
+  "category": "telecom",
+  "latitude": 33.529996,
+  "longitude": -7.575046
+ },
+ {
+  "merchant_id": "M-114",
+  "name": "Station Total Casablanca 114",
+  "city": "Casablanca",
+  "category": "fuel",
+  "latitude": 33.533654,
+  "longitude": -7.543721
+ },
+ {
+  "merchant_id": "M-115",
+  "name": "Pharmacie Tanger 115",
+  "city": "Tanger",
+  "category": "pharmacy",
+  "latitude": 35.753049,
+  "longitude": -5.81062
+ },
+ {
+  "merchant_id": "M-116",
+  "name": "Supermarche Tetouan 116",
+  "city": "Tetouan",
+  "category": "grocery",
+  "latitude": 35.585387,
+  "longitude": -5.330027
+ },
+ {
+  "merchant_id": "M-117",
+  "name": "Station Afriquia Fes 117",
+  "city": "Fes",
+  "category": "fuel",
+  "latitude": 34.066173,
+  "longitude": -5.041634
+ },
+ {
+  "merchant_id": "M-118",
+  "name": "Supermarche Oujda 118",
+  "city": "Oujda",
+  "category": "grocery",
+  "latitude": 34.688385,
+  "longitude": -1.891781
+ },
+ {
+  "merchant_id": "M-119",
+  "name": "Recharge Shop Rabat 119",
+  "city": "Rabat",
+  "category": "telecom",
+  "latitude": 33.989084,
+  "longitude": -6.870388
+ },
+ {
+  "merchant_id": "M-120",
+  "name": "Station Petrom Meknes 120",
+  "city": "Meknes",
+  "category": "fuel",
+  "latitude": 33.913618,
+  "longitude": -5.569673
+ },
+ {
+  "merchant_id": "M-121",
+  "name": "Shop en ligne Casablanca 121",
+  "city": "Casablanca",
+  "category": "e-commerce",
+  "latitude": 33.547236,
+  "longitude": -7.599157
+ },
+ {
+  "merchant_id": "M-122",
+  "name": "Supermarche Fes 122",
+  "city": "Fes",
+  "category": "grocery",
+  "latitude": 34.04769,
+  "longitude": -5.001218
+ },
+ {
+  "merchant_id": "M-123",
+  "name": "Marjane Express Agadir 123",
+  "city": "Agadir",
+  "category": "grocery",
+  "latitude": 30.41824,
+  "longitude": -9.623769
+ },
+ {
+  "merchant_id": "M-124",
+  "name": "Station Petrom Tanger 124",
+  "city": "Tanger",
+  "category": "fuel",
+  "latitude": 35.762592,
+  "longitude": -5.84145
+ },
+ {
+  "merchant_id": "M-125",
+  "name": "Station Petrom Agadir 125",
+  "city": "Agadir",
+  "category": "fuel",
+  "latitude": 30.423175,
+  "longitude": -9.617438
+ },
+ {
+  "merchant_id": "M-126",
+  "name": "Snack Casablanca 126",
+  "city": "Casablanca",
+  "category": "restaurant",
+  "latitude": 33.535055,
+  "longitude": -7.586214
+ },
+ {
+  "merchant_id": "M-127",
+  "name": "Marjane Express Agadir 127",
+  "city": "Agadir",
+  "category": "grocery",
+  "latitude": 30.45166,
+  "longitude": -9.62045
+ },
+ {
+  "merchant_id": "M-128",
+  "name": "Snack Fes 128",
+  "city": "Fes",
+  "category": "restaurant",
+  "latitude": 34.081151,
+  "longitude": -4.967037
+ },
+ {
+  "merchant_id": "M-129",
+  "name": "Station Total Casablanca 129",
+  "city": "Casablanca",
+  "category": "fuel",
+  "latitude": 33.524515,
+  "longitude": -7.586386
+ },
+ {
+  "merchant_id": "M-130",
+  "name": "Marketplace Casablanca 130",
+  "city": "Casablanca",
+  "category": "e-commerce",
+  "latitude": 33.592842,
+  "longitude": -7.627172
+ },
+ {
+  "merchant_id": "M-131",
+  "name": "Boutique Telecom Oujda 131",
+  "city": "Oujda",
+  "category": "telecom",
+  "latitude": 34.688806,
+  "longitude": -1.91166
+ },
+ {
+  "merchant_id": "M-132",
+  "name": "Epicerie Marrakech 132",
+  "city": "Marrakech",
+  "category": "grocery",
+  "latitude": 31.604748,
+  "longitude": -7.944928
+ },
+ {
+  "merchant_id": "M-133",
+  "name": "Supermarche Casablanca 133",
+  "city": "Casablanca",
+  "category": "grocery",
+  "latitude": 33.530508,
+  "longitude": -7.576855
+ },
+ {
+  "merchant_id": "M-134",
+  "name": "Hanout Casablanca 134",
+  "city": "Casablanca",
+  "category": "grocery",
+  "latitude": 33.531618,
+  "longitude": -7.614981
+ },
+ {
+  "merchant_id": "M-135",
+  "name": "Station Petrom Fes 135",
+  "city": "Fes",
+  "category": "fuel",
+  "latitude": 34.062174,
+  "longitude": -5.027731
+ },
+ {
+  "merchant_id": "M-136",
+  "name": "Recharge Shop Marrakech 136",
+  "city": "Marrakech",
+  "category": "telecom",
+  "latitude": 31.609235,
+  "longitude": -7.972247
+ },
+ {
+  "merchant_id": "M-137",
+  "name": "Cafe Rabat 137",
+  "city": "Rabat",
+  "category": "restaurant",
+  "latitude": 34.031863,
+  "longitude": -6.817591
+ },
+ {
+  "merchant_id": "M-138",
+  "name": "Marjane Express Kenitra 138",
+  "city": "Kenitra",
+  "category": "grocery",
+  "latitude": 34.237465,
+  "longitude": -6.622081
+ },
+ {
+  "merchant_id": "M-139",
+  "name": "Restaurant Casablanca 139",
+  "city": "Casablanca",
+  "category": "restaurant",
+  "latitude": 33.523368,
+  "longitude": -7.59475
+ },
+ {
+  "merchant_id": "M-140",
+  "name": "Marjane Express Fes 140",
+  "city": "Fes",
+  "category": "grocery",
+  "latitude": 34.01191,
+  "longitude": -5.022028
+ },
+ {
+  "merchant_id": "M-141",
+  "name": "Marjane Express Oujda 141",
+  "city": "Oujda",
+  "category": "grocery",
+  "latitude": 34.723791,
+  "longitude": -1.879817
+ },
+ {
+  "merchant_id": "M-142",
+  "name": "Restaurant Fes 142",
+  "city": "Fes",
+  "category": "restaurant",
+  "latitude": 34.025614,
+  "longitude": -4.995844
+ },
+ {
+  "merchant_id": "M-143",
+  "name": "Pharmacie Tanger 143",
+  "city": "Tanger",
+  "category": "pharmacy",
+  "latitude": 35.716641,
+  "longitude": -5.867408
+ },
+ {
+  "merchant_id": "M-144",
+  "name": "Snack Casablanca 144",
+  "city": "Casablanca",
+  "category": "restaurant",
+  "latitude": 33.567015,
+  "longitude": -7.59293
+ },
+ {
+  "merchant_id": "M-145",
+  "name": "Station Total Casablanca 145",
+  "city": "Casablanca",
+  "category": "fuel",
+  "latitude": 33.573147,
+  "longitude": -7.59042
+ },
+ {
+  "merchant_id": "M-146",
+  "name": "Supermarche Casablanca 146",
+  "city": "Casablanca",
+  "category": "grocery",
+  "latitude": 33.596553,
+  "longitude": -7.579429
+ },
+ {
+  "merchant_id": "M-147",
+  "name": "Epicerie Casablanca 147",
+  "city": "Casablanca",
+  "category": "grocery",
+  "latitude": 33.623057,
+  "longitude": -7.572572
+ },
+ {
+  "merchant_id": "M-148",
+  "name": "Marjane Express Casablanca 148",
+  "city": "Casablanca",
+  "category": "grocery",
+  "latitude": 33.57015,
+  "longitude": -7.574649
+ },
+ {
+  "merchant_id": "M-149",
+  "name": "Supermarche Kenitra 149",
+  "city": "Kenitra",
+  "category": "grocery",
+  "latitude": 34.274478,
+  "longitude": -6.581027
+ },
+ {
+  "merchant_id": "M-150",
+  "name": "Station Total Casablanca 150",
+  "city": "Casablanca",
+  "category": "fuel",
+  "latitude": 33.555206,
+  "longitude": -7.62934
+ },
+ {
+  "merchant_id": "M-151",
+  "name": "Station Total Casablanca 151",
+  "city": "Casablanca",
+  "category": "fuel",
+  "latitude": 33.551922,
+  "longitude": -7.545281
+ },
+ {
+  "merchant_id": "M-152",
+  "name": "Pizzeria Meknes 152",
+  "city": "Meknes",
+  "category": "restaurant",
+  "latitude": 33.852306,
+  "longitude": -5.57206
+ },
+ {
+  "merchant_id": "M-153",
+  "name": "Cafe Casablanca 153",
+  "city": "Casablanca",
+  "category": "restaurant",
+  "latitude": 33.588866,
+  "longitude": -7.585541
+ },
+ {
+  "merchant_id": "M-154",
+  "name": "Hanout Rabat 154",
+  "city": "Rabat",
+  "category": "grocery",
+  "latitude": 34.033163,
+  "longitude": -6.841751
+ },
+ {
+  "merchant_id": "M-155",
+  "name": "Hanout Marrakech 155",
+  "city": "Marrakech",
+  "category": "grocery",
+  "latitude": 31.634422,
+  "longitude": -7.938333
+ },
+ {
+  "merchant_id": "M-156",
+  "name": "Cafe Marrakech 156",
+  "city": "Marrakech",
+  "category": "restaurant",
+  "latitude": 31.582387,
+  "longitude": -7.968098
+ },
+ {
+  "merchant_id": "M-157",
+  "name": "Snack Meknes 157",
+  "city": "Meknes",
+  "category": "restaurant",
+  "latitude": 33.898584,
+  "longitude": -5.542075
+ },
+ {
+  "merchant_id": "M-158",
+  "name": "Shop en ligne Casablanca 158",
+  "city": "Casablanca",
+  "category": "e-commerce",
+  "latitude": 33.569245,
+  "longitude": -7.628053
+ },
+ {
+  "merchant_id": "M-159",
+  "name": "Recharge Shop Meknes 159",
+  "city": "Meknes",
+  "category": "telecom",
+  "latitude": 33.894387,
+  "longitude": -5.569958
+ },
+ {
+  "merchant_id": "M-160",
+  "name": "Shop en ligne Meknes 160",
+  "city": "Meknes",
+  "category": "e-commerce",
+  "latitude": 33.889179,
+  "longitude": -5.582836
+ },
+ {
+  "merchant_id": "M-161",
+  "name": "Restaurant Casablanca 161",
+  "city": "Casablanca",
+  "category": "restaurant",
+  "latitude": 33.609503,
+  "longitude": -7.612175
+ },
+ {
+  "merchant_id": "M-162",
+  "name": "Station Petrom Agadir 162",
+  "city": "Agadir",
+  "category": "fuel",
+  "latitude": 30.404517,
+  "longitude": -9.647843
+ },
+ {
+  "merchant_id": "M-163",
+  "name": "Pharmacie Agadir 163",
+  "city": "Agadir",
+  "category": "pharmacy",
+  "latitude": 30.464326,
+  "longitude": -9.603445
+ },
+ {
+  "merchant_id": "M-164",
+  "name": "Station Petrom Marrakech 164",
+  "city": "Marrakech",
+  "category": "fuel",
+  "latitude": 31.617221,
+  "longitude": -7.937815
+ },
+ {
+  "merchant_id": "M-165",
+  "name": "Shop en ligne Oujda 165",
+  "city": "Oujda",
+  "category": "e-commerce",
+  "latitude": 34.68858,
+  "longitude": -1.935244
+ },
+ {
+  "merchant_id": "M-166",
+  "name": "Supermarche Agadir 166",
+  "city": "Agadir",
+  "category": "grocery",
+  "latitude": 30.448323,
+  "longitude": -9.566959
+ },
+ {
+  "merchant_id": "M-167",
+  "name": "Restaurant Rabat 167",
+  "city": "Rabat",
+  "category": "restaurant",
+  "latitude": 34.020433,
+  "longitude": -6.887898
+ },
+ {
+  "merchant_id": "M-168",
+  "name": "Cafe Marrakech 168",
+  "city": "Marrakech",
+  "category": "restaurant",
+  "latitude": 31.666919,
+  "longitude": -7.987069
+ },
+ {
+  "merchant_id": "M-169",
+  "name": "Boutique Telecom Marrakech 169",
+  "city": "Marrakech",
+  "category": "telecom",
+  "latitude": 31.620498,
+  "longitude": -7.965622
+ },
+ {
+  "merchant_id": "M-170",
+  "name": "Recharge Shop Casablanca 170",
+  "city": "Casablanca",
+  "category": "telecom",
+  "latitude": 33.556956,
+  "longitude": -7.57053
+ },
+ {
+  "merchant_id": "M-171",
+  "name": "Pharmacie Tanger 171",
+  "city": "Tanger",
+  "category": "pharmacy",
+  "latitude": 35.804914,
+  "longitude": -5.82132
+ },
+ {
+  "merchant_id": "M-172",
+  "name": "Boutique Telecom Oujda 172",
+  "city": "Oujda",
+  "category": "telecom",
+  "latitude": 34.693146,
+  "longitude": -1.935123
+ },
+ {
+  "merchant_id": "M-173",
+  "name": "Marjane Express Tanger 173",
+  "city": "Tanger",
+  "category": "grocery",
+  "latitude": 35.784177,
+  "longitude": -5.840603
+ },
+ {
+  "merchant_id": "M-174",
+  "name": "Cafe Casablanca 174",
+  "city": "Casablanca",
+  "category": "restaurant",
+  "latitude": 33.567468,
+  "longitude": -7.5704
+ },
+ {
+  "merchant_id": "M-175",
+  "name": "Epicerie Oujda 175",
+  "city": "Oujda",
+  "category": "grocery",
+  "latitude": 34.660737,
+  "longitude": -1.921116
+ },
+ {
+  "merchant_id": "M-176",
+  "name": "Boutique Telecom Casablanca 176",
+  "city": "Casablanca",
+  "category": "telecom",
+  "latitude": 33.540098,
+  "longitude": -7.631903
+ },
+ {
+  "merchant_id": "M-177",
+  "name": "Restaurant Oujda 177",
+  "city": "Oujda",
+  "category": "restaurant",
+  "latitude": 34.681167,
+  "longitude": -1.900284
+ },
+ {
+  "merchant_id": "M-178",
+  "name": "Pizzeria Casablanca 178",
+  "city": "Casablanca",
+  "category": "restaurant",
+  "latitude": 33.548633,
+  "longitude": -7.63886
+ },
+ {
+  "merchant_id": "M-179",
+  "name": "Pharmacie Meknes 179",
+  "city": "Meknes",
+  "category": "pharmacy",
+  "latitude": 33.850886,
+  "longitude": -5.502776
+ },
+ {
+  "merchant_id": "M-180",
+  "name": "Supermarche Tetouan 180",
+  "city": "Tetouan",
+  "category": "grocery",
+  "latitude": 35.607931,
+  "longitude": -5.366916
+ },
+ {
+  "merchant_id": "M-181",
+  "name": "Marketplace Casablanca 181",
+  "city": "Casablanca",
+  "category": "e-commerce",
+  "latitude": 33.533765,
+  "longitude": -7.601664
+ },
+ {
+  "merchant_id": "M-182",
+  "name": "Hanout Rabat 182",
+  "city": "Rabat",
+  "category": "grocery",
+  "latitude": 33.973094,
+  "longitude": -6.808596
+ },
+ {
+  "merchant_id": "M-183",
+  "name": "Epicerie Rabat 183",
+  "city": "Rabat",
+  "category": "grocery",
+  "latitude": 34.061962,
+  "longitude": -6.817083
+ },
+ {
+  "merchant_id": "M-184",
+  "name": "Pharmacie Meknes 184",
+  "city": "Meknes",
+  "category": "pharmacy",
+  "latitude": 33.904206,
+  "longitude": -5.562068
+ },
+ {
+  "merchant_id": "M-185",
+  "name": "Restaurant Tanger 185",
+  "city": "Tanger",
+  "category": "restaurant",
+  "latitude": 35.772325,
+  "longitude": -5.79366
+ },
+ {
+  "merchant_id": "M-186",
+  "name": "Station Total Tanger 186",
+  "city": "Tanger",
+  "category": "fuel",
+  "latitude": 35.712836,
+  "longitude": -5.847514
+ },
+ {
+  "merchant_id": "M-187",
+  "name": "Pharmacie Casablanca 187",
+  "city": "Casablanca",
+  "category": "pharmacy",
+  "latitude": 33.597848,
+  "longitude": -7.622236
+ },
+ {
+  "merchant_id": "M-188",
+  "name": "Recharge Shop Casablanca 188",
+  "city": "Casablanca",
+  "category": "telecom",
+  "latitude": 33.576185,
+  "longitude": -7.548451
+ },
+ {
+  "merchant_id": "M-189",
+  "name": "Supermarche Meknes 189",
+  "city": "Meknes",
+  "category": "grocery",
+  "latitude": 33.940238,
+  "longitude": -5.567786
+ },
+ {
+  "merchant_id": "M-190",
+  "name": "Pharmacie Oujda 190",
+  "city": "Oujda",
+  "category": "pharmacy",
+  "latitude": 34.727689,
+  "longitude": -1.944524
+ },
+ {
+  "merchant_id": "M-191",
+  "name": "Pharmacie Tetouan 191",
+  "city": "Tetouan",
+  "category": "pharmacy",
+  "latitude": 35.635627,
+  "longitude": -5.332141
+ },
+ {
+  "merchant_id": "M-192",
+  "name": "Cafe Rabat 192",
+  "city": "Rabat",
+  "category": "restaurant",
+  "latitude": 33.997346,
+  "longitude": -6.879241
+ },
+ {
+  "merchant_id": "M-193",
+  "name": "Snack Rabat 193",
+  "city": "Rabat",
+  "category": "restaurant",
+  "latitude": 34.029356,
+  "longitude": -6.809358
+ },
+ {
+  "merchant_id": "M-194",
+  "name": "Marjane Express Kenitra 194",
+  "city": "Kenitra",
+  "category": "grocery",
+  "latitude": 34.258148,
+  "longitude": -6.568245
+ },
+ {
+  "merchant_id": "M-195",
+  "name": "Station Petrom Kenitra 195",
+  "city": "Kenitra",
+  "category": "fuel",
+  "latitude": 34.233137,
+  "longitude": -6.623878
+ },
+ {
+  "merchant_id": "M-196",
+  "name": "Pharmacie Meknes 196",
+  "city": "Meknes",
+  "category": "pharmacy",
+  "latitude": 33.908424,
+  "longitude": -5.585632
+ },
+ {
+  "merchant_id": "M-197",
+  "name": "Supermarche Casablanca 197",
+  "city": "Casablanca",
+  "category": "grocery",
+  "latitude": 33.534712,
+  "longitude": -7.61632
+ },
+ {
+  "merchant_id": "M-198",
+  "name": "Station Total Fes 198",
+  "city": "Fes",
+  "category": "fuel",
+  "latitude": 34.050149,
+  "longitude": -4.975986
+ },
+ {
+  "merchant_id": "M-199",
+  "name": "Station Petrom Kenitra 199",
+  "city": "Kenitra",
+  "category": "fuel",
+  "latitude": 34.28366,
+  "longitude": -6.541659
+ },
+ {
+  "merchant_id": "M-200",
+  "name": "Pharmacie Tanger 200",
+  "city": "Tanger",
+  "category": "pharmacy",
+  "latitude": 35.803405,
+  "longitude": -5.856026
+ },
+ {
+  "merchant_id": "M-201",
+  "name": "Supermarche Tanger 201",
+  "city": "Tanger",
+  "category": "grocery",
+  "latitude": 35.804556,
+  "longitude": -5.798455
+ },
+ {
+  "merchant_id": "M-202",
+  "name": "Snack Casablanca 202",
+  "city": "Casablanca",
+  "category": "restaurant",
+  "latitude": 33.529155,
+  "longitude": -7.612212
+ },
+ {
+  "merchant_id": "M-203",
+  "name": "Marketplace Tetouan 203",
+  "city": "Tetouan",
+  "category": "e-commerce",
+  "latitude": 35.548067,
+  "longitude": -5.391389
+ },
+ {
+  "merchant_id": "M-204",
+  "name": "Shop en ligne Tanger 204",
+  "city": "Tanger",
+  "category": "e-commerce",
+  "latitude": 35.788179,
+  "longitude": -5.859643
+ },
+ {
+  "merchant_id": "M-205",
+  "name": "Cafe Casablanca 205",
+  "city": "Casablanca",
+  "category": "restaurant",
+  "latitude": 33.606082,
+  "longitude": -7.584379
+ },
+ {
+  "merchant_id": "M-206",
+  "name": "Pharmacie Fes 206",
+  "city": "Fes",
+  "category": "pharmacy",
+  "latitude": 34.015956,
+  "longitude": -5.035545
+ },
+ {
+  "merchant_id": "M-207",
+  "name": "Marjane Express Oujda 207",
+  "city": "Oujda",
+  "category": "grocery",
+  "latitude": 34.730153,
+  "longitude": -1.904578
+ },
+ {
+  "merchant_id": "M-208",
+  "name": "Epicerie Meknes 208",
+  "city": "Meknes",
+  "category": "grocery",
+  "latitude": 33.85668,
+  "longitude": -5.561476
+ },
+ {
+  "merchant_id": "M-209",
+  "name": "Cafe Agadir 209",
+  "city": "Agadir",
+  "category": "restaurant",
+  "latitude": 30.395225,
+  "longitude": -9.64286
+ },
+ {
+  "merchant_id": "M-210",
+  "name": "Boutique Telecom Agadir 210",
+  "city": "Agadir",
+  "category": "telecom",
+  "latitude": 30.425425,
+  "longitude": -9.570298
+ },
+ {
+  "merchant_id": "M-211",
+  "name": "Marjane Express Marrakech 211",
+  "city": "Marrakech",
+  "category": "grocery",
+  "latitude": 31.674042,
+  "longitude": -8.026763
+ },
+ {
+  "merchant_id": "M-212",
+  "name": "Pharmacie Agadir 212",
+  "city": "Agadir",
+  "category": "pharmacy",
+  "latitude": 30.423604,
+  "longitude": -9.551697
+ },
+ {
+  "merchant_id": "M-213",
+  "name": "Recharge Shop Casablanca 213",
+  "city": "Casablanca",
+  "category": "telecom",
+  "latitude": 33.565727,
+  "longitude": -7.629004
+ },
+ {
+  "merchant_id": "M-214",
+  "name": "Station Afriquia Tanger 214",
+  "city": "Tanger",
+  "category": "fuel",
+  "latitude": 35.741711,
+  "longitude": -5.869167
+ },
+ {
+  "merchant_id": "M-215",
+  "name": "Snack Casablanca 215",
+  "city": "Casablanca",
+  "category": "restaurant",
+  "latitude": 33.56119,
+  "longitude": -7.580061
+ },
+ {
+  "merchant_id": "M-216",
+  "name": "Recharge Shop Casablanca 216",
+  "city": "Casablanca",
+  "category": "telecom",
+  "latitude": 33.533018,
+  "longitude": -7.569622
+ },
+ {
+  "merchant_id": "M-217",
+  "name": "Restaurant Meknes 217",
+  "city": "Meknes",
+  "category": "restaurant",
+  "latitude": 33.886507,
+  "longitude": -5.508491
+ },
+ {
+  "merchant_id": "M-218",
+  "name": "Pharmacie Rabat 218",
+  "city": "Rabat",
+  "category": "pharmacy",
+  "latitude": 34.012499,
+  "longitude": -6.882091
+ },
+ {
+  "merchant_id": "M-219",
+  "name": "Snack Rabat 219",
+  "city": "Rabat",
+  "category": "restaurant",
+  "latitude": 34.066259,
+  "longitude": -6.822918
+ },
+ {
+  "merchant_id": "M-220",
+  "name": "Epicerie Marrakech 220",
+  "city": "Marrakech",
+  "category": "grocery",
+  "latitude": 31.588823,
+  "longitude": -8.021444
+ },
+ {
+  "merchant_id": "M-221",
+  "name": "Pharmacie Agadir 221",
+  "city": "Agadir",
+  "category": "pharmacy",
+  "latitude": 30.436447,
+  "longitude": -9.591941
+ },
+ {
+  "merchant_id": "M-222",
+  "name": "Hanout Rabat 222",
+  "city": "Rabat",
+  "category": "grocery",
+  "latitude": 34.058261,
+  "longitude": -6.797487
+ },
+ {
+  "merchant_id": "M-223",
+  "name": "Pharmacie Rabat 223",
+  "city": "Rabat",
+  "category": "pharmacy",
+  "latitude": 34.06774,
+  "longitude": -6.831559
+ },
+ {
+  "merchant_id": "M-224",
+  "name": "Restaurant Rabat 224",
+  "city": "Rabat",
+  "category": "restaurant",
+  "latitude": 33.986373,
+  "longitude": -6.843381
+ },
+ {
+  "merchant_id": "M-225",
+  "name": "Station Petrom Meknes 225",
+  "city": "Meknes",
+  "category": "fuel",
+  "latitude": 33.880256,
+  "longitude": -5.521039
+ },
+ {
+  "merchant_id": "M-226",
+  "name": "Pharmacie Fes 226",
+  "city": "Fes",
+  "category": "pharmacy",
+  "latitude": 34.043999,
+  "longitude": -4.984517
+ },
+ {
+  "merchant_id": "M-227",
+  "name": "Hanout Tanger 227",
+  "city": "Tanger",
+  "category": "grocery",
+  "latitude": 35.77977,
+  "longitude": -5.853102
+ },
+ {
+  "merchant_id": "M-228",
+  "name": "Marjane Express Rabat 228",
+  "city": "Rabat",
+  "category": "grocery",
+  "latitude": 34.027532,
+  "longitude": -6.851522
+ },
+ {
+  "merchant_id": "M-229",
+  "name": "Cafe Casablanca 229",
+  "city": "Casablanca",
+  "category": "restaurant",
+  "latitude": 33.532276,
+  "longitude": -7.586752
+ },
+ {
+  "merchant_id": "M-230",
+  "name": "Boutique Telecom Rabat 230",
+  "city": "Rabat",
+  "category": "telecom",
+  "latitude": 34.007905,
+  "longitude": -6.81944
+ },
+ {
+  "merchant_id": "M-231",
+  "name": "Cafe Agadir 231",
+  "city": "Agadir",
+  "category": "restaurant",
+  "latitude": 30.466134,
+  "longitude": -9.632542
+ },
+ {
+  "merchant_id": "M-232",
+  "name": "Epicerie Agadir 232",
+  "city": "Agadir",
+  "category": "grocery",
+  "latitude": 30.40501,
+  "longitude": -9.581906
+ },
+ {
+  "merchant_id": "M-233",
+  "name": "Station Total Marrakech 233",
+  "city": "Marrakech",
+  "category": "fuel",
+  "latitude": 31.601057,
+  "longitude": -7.979865
+ },
+ {
+  "merchant_id": "M-234",
+  "name": "Supermarche Rabat 234",
+  "city": "Rabat",
+  "category": "grocery",
+  "latitude": 34.023593,
+  "longitude": -6.860758
+ },
+ {
+  "merchant_id": "M-235",
+  "name": "Shop en ligne Casablanca 235",
+  "city": "Casablanca",
+  "category": "e-commerce",
+  "latitude": 33.523869,
+  "longitude": -7.609658
+ },
+ {
+  "merchant_id": "M-236",
+  "name": "Hanout Casablanca 236",
+  "city": "Casablanca",
+  "category": "grocery",
+  "latitude": 33.552045,
+  "longitude": -7.627802
+ },
+ {
+  "merchant_id": "M-237",
+  "name": "Station Afriquia Marrakech 237",
+  "city": "Marrakech",
+  "category": "fuel",
+  "latitude": 31.617521,
+  "longitude": -7.960733
+ },
+ {
+  "merchant_id": "M-238",
+  "name": "Pharmacie Marrakech 238",
+  "city": "Marrakech",
+  "category": "pharmacy",
+  "latitude": 31.586708,
+  "longitude": -7.944924
+ },
+ {
+  "merchant_id": "M-239",
+  "name": "Epicerie Casablanca 239",
+  "city": "Casablanca",
+  "category": "grocery",
+  "latitude": 33.609311,
+  "longitude": -7.582224
+ },
+ {
+  "merchant_id": "M-240",
+  "name": "Pizzeria Fes 240",
+  "city": "Fes",
+  "category": "restaurant",
+  "latitude": 34.012052,
+  "longitude": -5.009797
+ },
+ {
+  "merchant_id": "M-241",
+  "name": "Supermarche Tetouan 241",
+  "city": "Tetouan",
+  "category": "grocery",
+  "latitude": 35.622103,
+  "longitude": -5.320623
+ },
+ {
+  "merchant_id": "M-242",
+  "name": "Pharmacie Casablanca 242",
+  "city": "Casablanca",
+  "category": "pharmacy",
+  "latitude": 33.566668,
+  "longitude": -7.599755
+ },
+ {
+  "merchant_id": "M-243",
+  "name": "Pharmacie Casablanca 243",
+  "city": "Casablanca",
+  "category": "pharmacy",
+  "latitude": 33.545257,
+  "longitude": -7.561888
+ },
+ {
+  "merchant_id": "M-244",
+  "name": "Restaurant Casablanca 244",
+  "city": "Casablanca",
+  "category": "restaurant",
+  "latitude": 33.613692,
+  "longitude": -7.604862
+ },
+ {
+  "merchant_id": "M-245",
+  "name": "Pharmacie Agadir 245",
+  "city": "Agadir",
+  "category": "pharmacy",
+  "latitude": 30.401427,
+  "longitude": -9.633456
+ },
+ {
+  "merchant_id": "M-246",
+  "name": "Cafe Casablanca 246",
+  "city": "Casablanca",
+  "category": "restaurant",
+  "latitude": 33.540815,
+  "longitude": -7.562515
+ },
+ {
+  "merchant_id": "M-247",
+  "name": "Pizzeria Marrakech 247",
+  "city": "Marrakech",
+  "category": "restaurant",
+  "latitude": 31.647613,
+  "longitude": -7.942895
+ },
+ {
+  "merchant_id": "M-248",
+  "name": "Marketplace Tanger 248",
+  "city": "Tanger",
+  "category": "e-commerce",
+  "latitude": 35.795925,
+  "longitude": -5.821278
+ },
+ {
+  "merchant_id": "M-249",
+  "name": "Supermarche Casablanca 249",
+  "city": "Casablanca",
+  "category": "grocery",
+  "latitude": 33.586239,
+  "longitude": -7.560167
+ },
+ {
+  "merchant_id": "M-250",
+  "name": "Station Afriquia Fes 250",
+  "city": "Fes",
+  "category": "fuel",
+  "latitude": 34.014141,
+  "longitude": -5.005109
+ },
+ {
+  "merchant_id": "M-251",
+  "name": "Pharmacie Casablanca 251",
+  "city": "Casablanca",
+  "category": "pharmacy",
+  "latitude": 33.587567,
+  "longitude": -7.542063
+ },
+ {
+  "merchant_id": "M-252",
+  "name": "Pizzeria Casablanca 252",
+  "city": "Casablanca",
+  "category": "restaurant",
+  "latitude": 33.569371,
+  "longitude": -7.584368
+ },
+ {
+  "merchant_id": "M-253",
+  "name": "Pharmacie Agadir 253",
+  "city": "Agadir",
+  "category": "pharmacy",
+  "latitude": 30.468705,
+  "longitude": -9.590934
+ },
+ {
+  "merchant_id": "M-254",
+  "name": "Restaurant Casablanca 254",
+  "city": "Casablanca",
+  "category": "restaurant",
+  "latitude": 33.618872,
+  "longitude": -7.594748
+ },
+ {
+  "merchant_id": "M-255",
+  "name": "Pharmacie Meknes 255",
+  "city": "Meknes",
+  "category": "pharmacy",
+  "latitude": 33.893955,
+  "longitude": -5.580044
+ },
+ {
+  "merchant_id": "M-256",
+  "name": "Station Total Casablanca 256",
+  "city": "Casablanca",
+  "category": "fuel",
+  "latitude": 33.575507,
+  "longitude": -7.578819
+ },
+ {
+  "merchant_id": "M-257",
+  "name": "Pharmacie Rabat 257",
+  "city": "Rabat",
+  "category": "pharmacy",
+  "latitude": 34.011777,
+  "longitude": -6.857763
+ },
+ {
+  "merchant_id": "M-258",
+  "name": "Snack Fes 258",
+  "city": "Fes",
+  "category": "restaurant",
+  "latitude": 33.989691,
+  "longitude": -5.040849
+ },
+ {
+  "merchant_id": "M-259",
+  "name": "Marjane Express Tanger 259",
+  "city": "Tanger",
+  "category": "grocery",
+  "latitude": 35.742836,
+  "longitude": -5.825726
+ },
+ {
+  "merchant_id": "M-260",
+  "name": "Station Petrom Casablanca 260",
+  "city": "Casablanca",
+  "category": "fuel",
+  "latitude": 33.592948,
+  "longitude": -7.600604
+ },
+ {
+  "merchant_id": "M-261",
+  "name": "Marketplace Fes 261",
+  "city": "Fes",
+  "category": "e-commerce",
+  "latitude": 34.038992,
+  "longitude": -4.985951
+ },
+ {
+  "merchant_id": "M-262",
+  "name": "Epicerie Rabat 262",
+  "city": "Rabat",
+  "category": "grocery",
+  "latitude": 34.035502,
+  "longitude": -6.849259
+ },
+ {
+  "merchant_id": "M-263",
+  "name": "Station Afriquia Rabat 263",
+  "city": "Rabat",
+  "category": "fuel",
+  "latitude": 34.066017,
+  "longitude": -6.857427
+ },
+ {
+  "merchant_id": "M-264",
+  "name": "Marjane Express Agadir 264",
+  "city": "Agadir",
+  "category": "grocery",
+  "latitude": 30.393295,
+  "longitude": -9.618521
+ },
+ {
+  "merchant_id": "M-265",
+  "name": "Boutique Telecom Agadir 265",
+  "city": "Agadir",
+  "category": "telecom",
+  "latitude": 30.443993,
+  "longitude": -9.560461
+ },
+ {
+  "merchant_id": "M-266",
+  "name": "Restaurant Fes 266",
+  "city": "Fes",
+  "category": "restaurant",
+  "latitude": 33.999325,
+  "longitude": -4.967165
+ },
+ {
+  "merchant_id": "M-267",
+  "name": "Pharmacie Agadir 267",
+  "city": "Agadir",
+  "category": "pharmacy",
+  "latitude": 30.449918,
+  "longitude": -9.643731
+ },
+ {
+  "merchant_id": "M-268",
+  "name": "Pizzeria Rabat 268",
+  "city": "Rabat",
+  "category": "restaurant",
+  "latitude": 34.03196,
+  "longitude": -6.816361
+ },
+ {
+  "merchant_id": "M-269",
+  "name": "Marjane Express Agadir 269",
+  "city": "Agadir",
+  "category": "grocery",
+  "latitude": 30.408747,
+  "longitude": -9.567238
+ },
+ {
+  "merchant_id": "M-270",
+  "name": "Pharmacie Marrakech 270",
+  "city": "Marrakech",
+  "category": "pharmacy",
+  "latitude": 31.647331,
+  "longitude": -7.974058
+ },
+ {
+  "merchant_id": "M-271",
+  "name": "Pizzeria Marrakech 271",
+  "city": "Marrakech",
+  "category": "restaurant",
+  "latitude": 31.629791,
+  "longitude": -7.989234
+ },
+ {
+  "merchant_id": "M-272",
+  "name": "Marjane Express Casablanca 272",
+  "city": "Casablanca",
+  "category": "grocery",
+  "latitude": 33.6104,
+  "longitude": -7.634582
+ },
+ {
+  "merchant_id": "M-273",
+  "name": "Station Afriquia Marrakech 273",
+  "city": "Marrakech",
+  "category": "fuel",
+  "latitude": 31.65064,
+  "longitude": -7.979509
+ },
+ {
+  "merchant_id": "M-274",
+  "name": "Marjane Express Casablanca 274",
+  "city": "Casablanca",
+  "category": "grocery",
+  "latitude": 33.550379,
+  "longitude": -7.549269
+ },
+ {
+  "merchant_id": "M-275",
+  "name": "Station Afriquia Casablanca 275",
+  "city": "Casablanca",
+  "category": "fuel",
+  "latitude": 33.60477,
+  "longitude": -7.551337
+ },
+ {
+  "merchant_id": "M-276",
+  "name": "Station Total Kenitra 276",
+  "city": "Kenitra",
+  "category": "fuel",
+  "latitude": 34.261201,
+  "longitude": -6.606622
+ },
+ {
+  "merchant_id": "M-277",
+  "name": "Station Afriquia Tetouan 277",
+  "city": "Tetouan",
+  "category": "fuel",
+  "latitude": 35.570768,
+  "longitude": -5.402692
+ },
+ {
+  "merchant_id": "M-278",
+  "name": "Station Afriquia Tanger 278",
+  "city": "Tanger",
+  "category": "fuel",
+  "latitude": 35.72326,
+  "longitude": -5.855312
+ },
+ {
+  "merchant_id": "M-279",
+  "name": "Restaurant Meknes 279",
+  "city": "Meknes",
+  "category": "restaurant",
+  "latitude": 33.919384,
+  "longitude": -5.550389
+ },
+ {
+  "merchant_id": "M-280",
+  "name": "Pharmacie Fes 280",
+  "city": "Fes",
+  "category": "pharmacy",
+  "latitude": 34.008692,
+  "longitude": -4.966804
+ },
+ {
+  "merchant_id": "M-281",
+  "name": "Pizzeria Fes 281",
+  "city": "Fes",
+  "category": "restaurant",
+  "latitude": 33.994219,
+  "longitude": -5.02149
+ },
+ {
+  "merchant_id": "M-282",
+  "name": "Supermarche Casablanca 282",
+  "city": "Casablanca",
+  "category": "grocery",
+  "latitude": 33.586995,
+  "longitude": -7.577519
+ },
+ {
+  "merchant_id": "M-283",
+  "name": "Pharmacie Casablanca 283",
+  "city": "Casablanca",
+  "category": "pharmacy",
+  "latitude": 33.582774,
+  "longitude": -7.638156
+ },
+ {
+  "merchant_id": "M-284",
+  "name": "Marjane Express Marrakech 284",
+  "city": "Marrakech",
+  "category": "grocery",
+  "latitude": 31.608627,
+  "longitude": -8.030944
+ },
+ {
+  "merchant_id": "M-285",
+  "name": "Restaurant Rabat 285",
+  "city": "Rabat",
+  "category": "restaurant",
+  "latitude": 34.037337,
+  "longitude": -6.883039
+ },
+ {
+  "merchant_id": "M-286",
+  "name": "Epicerie Tetouan 286",
+  "city": "Tetouan",
+  "category": "grocery",
+  "latitude": 35.577945,
+  "longitude": -5.365586
+ },
+ {
+  "merchant_id": "M-287",
+  "name": "Marketplace Tanger 287",
+  "city": "Tanger",
+  "category": "e-commerce",
+  "latitude": 35.784232,
+  "longitude": -5.848291
+ },
+ {
+  "merchant_id": "M-288",
+  "name": "Epicerie Casablanca 288",
+  "city": "Casablanca",
+  "category": "grocery",
+  "latitude": 33.60025,
+  "longitude": -7.566281
+ },
+ {
+  "merchant_id": "M-289",
+  "name": "Hanout Rabat 289",
+  "city": "Rabat",
+  "category": "grocery",
+  "latitude": 34.052251,
+  "longitude": -6.874091
+ },
+ {
+  "merchant_id": "M-290",
+  "name": "Recharge Shop Agadir 290",
+  "city": "Agadir",
+  "category": "telecom",
+  "latitude": 30.440974,
+  "longitude": -9.56695
+ },
+ {
+  "merchant_id": "M-291",
+  "name": "Pizzeria Casablanca 291",
+  "city": "Casablanca",
+  "category": "restaurant",
+  "latitude": 33.526798,
+  "longitude": -7.619641
+ },
+ {
+  "merchant_id": "M-292",
+  "name": "Pharmacie Agadir 292",
+  "city": "Agadir",
+  "category": "pharmacy",
+  "latitude": 30.471137,
+  "longitude": -9.596562
+ },
+ {
+  "merchant_id": "M-293",
+  "name": "Recharge Shop Tetouan 293",
+  "city": "Tetouan",
+  "category": "telecom",
+  "latitude": 35.542562,
+  "longitude": -5.34791
+ },
+ {
+  "merchant_id": "M-294",
+  "name": "Pharmacie Casablanca 294",
+  "city": "Casablanca",
+  "category": "pharmacy",
+  "latitude": 33.60968,
+  "longitude": -7.606608
+ },
+ {
+  "merchant_id": "M-295",
+  "name": "Station Total Casablanca 295",
+  "city": "Casablanca",
+  "category": "fuel",
+  "latitude": 33.597431,
+  "longitude": -7.550336
+ },
+ {
+  "merchant_id": "M-296",
+  "name": "Marketplace Rabat 296",
+  "city": "Rabat",
+  "category": "e-commerce",
+  "latitude": 34.040107,
+  "longitude": -6.854865
+ },
+ {
+  "merchant_id": "M-297",
+  "name": "Epicerie Meknes 297",
+  "city": "Meknes",
+  "category": "grocery",
+  "latitude": 33.916208,
+  "longitude": -5.589407
+ },
+ {
+  "merchant_id": "M-298",
+  "name": "Pharmacie Fes 298",
+  "city": "Fes",
+  "category": "pharmacy",
+  "latitude": 34.015221,
+  "longitude": -5.042293
+ },
+ {
+  "merchant_id": "M-299",
+  "name": "Station Petrom Tanger 299",
+  "city": "Tanger",
+  "category": "fuel",
+  "latitude": 35.781266,
+  "longitude": -5.867336
+ },
+ {
+  "merchant_id": "M-300",
+  "name": "Station Petrom Marrakech 300",
+  "city": "Marrakech",
+  "category": "fuel",
+  "latitude": 31.666504,
+  "longitude": -7.995844
+ }
+]

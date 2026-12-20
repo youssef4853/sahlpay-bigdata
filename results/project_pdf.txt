@@ -1,0 +1,317 @@
+
+=== PAGE 1 ===
+Projet Écosystème Big Data 2
+Plateforme Big Data pour un portefeuille mobile :
+suivi des paiements en temps réel et détection de fraude avec
+Apache Spark, Kafka, GraphX et GraphFrames
+Année Universitaire 2026–2027
+=== PAGE 2 ===
+Écosystème Big Data 2 5ème année EMSI
+Table des matières
+1 Introduction 2
+1.1 Contexte du Projet . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2
+1.2 Objectifs pédagogiques . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2
+2 Données et environnement 2
+2.1 Description des données . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2
+2.2 Architecture mise en place . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+2.3 Environnement technique . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+3 Travail demandé 3
+3.1 Partie 1 : Mise en place du cluster et positionnement . . . . . . . . . . . . . . . . . . . 3
+3.1.1 Objectif . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+3.1.2 Mise en place technique . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+3.1.3 Résultat attendu . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+3.2 Partie 2 : Traitement batch avec SparkCore (RDD) . . . . . . . . . . . . . . . . . . . . 4
+3.2.1 Objectif . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+3.2.2 Mise en place technique . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+3.2.3 Résultat attendu . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+3.3 Partie 3 : Spark SQL et DataFrames . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+3.3.1 Objectif . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+3.3.2 Mise en place technique . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+3.3.3 Résultat attendu . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+3.4 Partie 4 : Structured Streaming depuis Kafka . . . . . . . . . . . . . . . . . . . . . . . 4
+3.4.1 Objectif . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+3.4.2 Mise en place technique . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+3.4.3 Résultat attendu . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+3.5 Partie 5 : Pipeline de production Spark–Kafka . . . . . . . . . . . . . . . . . . . . . . 5
+3.5.1 Objectif . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+3.5.2 Mise en place technique . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+3.5.3 Résultat attendu . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+3.6 Partie 6 : Analyse de graphes avec GraphX et GraphFrames . . . . . . . . . . . . . . . 5
+3.6.1 Objectif . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+3.6.2 Mise en place technique . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+3.6.3 Résultat attendu . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+4 Délivrable et date de rendu 6
+4.1 Éléments à rendre . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+Page 1
+=== PAGE 3 ===
+Écosystème Big Data 2 5ème année EMSI
+1 Introduction
+1.1 Contexte du Projet
+Le projet consiste à concevoir et déployer une plateforme Big Data pour un portefeuille
+mobile, SahlPay.ma (entreprise fictive), capable d’analyser presque en temps réel des volumes im-
+portants de transactions effectuées par ses clients : paiements chez les commerçants par QR code et
+transferts d’argent entre particuliers. L’application de paiement reposant sur une API Spring Boot
+et PostgreSQL produit des événements métier liés, par exemple, à l’initiation, à l’autorisation, à la
+validation ou au rejet des transactions. L’objectif est d’obtenir une vue analytique par ville et par type
+de commerçant sans surcharger la base transactionnelle PostgreSQL.
+Les événements sont publiés dans Apache Kafka, puis traités de manière distribuée avec Apache
+Spark (SparkCore, Spark SQL, DataFrames et Structured Streaming). Le système calcule des indi-
+cateurs de volume, de taux de rejet et des métriques sur des fenêtres temporelles ; les résultats sont
+conservés au format Parquet et consultables dans un tableau de bord conformité. Une ana-
+lyse complémentaire avec GraphX et GraphFrames doit explorer les relations comptes–appareils–
+bénéficiaires, étudier les motifs de transfert et repérer les structures inhabituelles (appareils partagés,
+transferts circulaires, comptes collecteurs), sans conclure automatiquement à la fraude.
+Le résultat recherché est une preuve de concept reproductible qui montre la collecte, le traite-
+ment distribué, l’analyse de graphes et la restitution d’indicateurs exploitables, avec mesure du débit,
+de la latence, des temps de requêtes et de la reprise après panne. Cette chaîne analytique complète le
+système de paiement, sans remplacer PostgreSQL. Le projet est réalisé en binôme.
+Chaîne analytique : SahlPay (API / PostgreSQL) → Kafka → Spark Streaming → GraphX et GraphFrames
+→ Parquet / Tableau de bord conformité
+1.2 Objectifs pédagogiques
+Ce projet évalue l’ensemble des notions du module, ainsi que l’analyse de graphes avec GraphX et
+GraphFrames :
+Partie Chapitre Notions évaluées
+Partie 1 Introduction et positionne-
+ment
+Architecture Master/Worker, Driver/Executor, SparkContext, li-
+mites de MapReduce
+Partie 2 SparkCore et modèle RDD Création de RDD, map, filter, reduceByKey, actions, lineage,
+DAG
+Partie 3 Spark SQL et DataFrames DataFrame vs RDD, jointures, UDF, JSON/Parquet, EXPLAIN,
+Catalyst, Spark UI
+Partie 4 Structured Streaming Kafka vers Structured Streaming, table infinie, micro-batch, wa-
+termarking
+Partie 5 Intégration Spark–Kafka et
+production
+Consumer groups, offsets, exactly-once, fenêtres tum-
+bling/sliding/session, sink Parquet, Delta Lake
+Partie 6 Analyse de graphes avec
+GraphX et GraphFrames
+Sommets, arêtes, relations comptes–appareils–bénéficiaires, mo-
+tifs, degrés, centralité et détection de structures inhabituelles
+2 Données et environnement
+2.1 Description des données
+Deux sources de données sont utilisées :
+— Flux transactions (Kafka) : un événement JSON par changement d’état d’une transaction
+(INITIATED, AUTHORIZED, COMPLETED, REJECTED, REVERSED).
+— Référentiel merchants (fichier statique merchants.json, 300 lignes) : identifiant, nom, ville,
+catégorie (épicerie, carburant, télécom, restauration, pharmacie, e-commerce…), latitude, longitude.
+Chaque événement du flux transactions contient notamment :
+{
+"tx_id": "TX-00004512",
+"type": "P2M",
+"payer_wallet": "W-10233",
+"payee_id": "M-087",
+"device_id": "D-5f2a91",
+Page 2
+=== PAGE 4 ===
+Écosystème Big Data 2 5ème année EMSI
+"city": "Rabat",
+"channel": "QR",
+"status": "COMPLETED",
+"amount_mad": 320.00,
+"event_time": "2026-11-15T12:34:56Z"
+}
+Le champ type vaut P2M (paiement chez un commerçant, payee_id = M-…) ou P2P (transfert entre
+particuliers, payee_id = W-…) ; le champ channel vaut APP, QR ou USSD.
+Le générateur fourni (producer.py) simule volontairement des cas réels : environ 5 % d’événements
+en retard (jusqu’à 15 minutes, téléphone hors réseau), environ 2 % de doublons (même tx_id et même
+status) et quelques scénarios de fraude injectés (un appareil partagé par de nombreux comptes, des
+transferts circulaires A → B → C → A, des comptes qui reçoivent de nombreux petits virements).
+2.2 Architecture mise en place
+Le pipeline repose sur les composants suivants :
+— producer.py : générateur Python qui publie les transactions dans le topic Kafka transactions ;
+— Apache Kafka : bus de messages (3 partitions) ;
+— Apache Spark 3.5 : un Master et deux Workers en mode standalone ;
+— MinIO : stockage objet compatible S3 qui héberge les couches Bronze, Silver et Gold.
+Le flux de données est le suivant :
+producer.py → Kafka (topic transactions) → Spark Structured Streaming → MinIO
+(Bronze → Silver → Gold)
+Organisation attendue du bucket :
+lake/
+bronze/transactions_raw/ (JSON bruts, tels que lus dans Kafka)
+silver/transactions_clean/ (Parquet nettoye et enrichi)
+gold/kpi_city_10min/ (Delta Lake : indicateurs agreges)
+checkpoints/ (checkpoints Structured Streaming)
+2.3 Environnement technique
+L’environnement est déployé avec Docker Compose (fichier docker-compose.yml à rédiger par
+le binôme) : Kafka (mode KRaft), Spark Master, deux Spark Workers, MinIO et un notebook Jupyter
+avec PySpark. Le code est écrit en PySpark ; Scala est accepté.
+3 Travail demandé
+3.1 Partie 1 : Mise en place du cluster et positionnement
+3.1.1 Objectif
+Déployer l’environnement et justifier le choix de Spark.
+3.1.2 Mise en place technique
+1. Déployer avec Docker Compose : Kafka, Spark Master + 2 Workers, MinIO, Jupyter.
+2. Créer le bucket lake dans MinIO et le topic Kafka transactions avec 3 partitions.
+3. Lancer une SparkSession connectée au Master (spark://spark-master:7077) et aﬀi-
+cher : la version de Spark, le master, l’appName et le nombre de cœurs disponibles
+(sc.defaultParallelism).
+4. Dans le rapport (une page maximum) :
+— Expliquer le rôle du Driver, des Executors, du Cluster Manager et du SparkContext dans votre
+déploiement.
+— Citer deux limites de MapReduce/Hadoop que Spark corrige, en les reliant à ce projet.
+3.1.3 Résultat attendu
+L’interface Spark Master (port 8080) aﬀiche 2 Workers actifs ; la console MinIO aﬀiche le bucket
+lake.
+Page 3
+=== PAGE 5 ===
+Écosystème Big Data 2 5ème année EMSI
+3.2 Partie 2 : Traitement batch avec SparkCore (RDD)
+3.2.1 Objectif
+Manipuler l’API bas niveau sur un historique de transactions. Lancer producer.py --mode
+file --n 50000 pour générer le fichier transactions_history.jsonl, puis le copier dans
+lake/bronze/history/.
+3.2.2 Mise en place technique
+1. Charger le fichier en RDD avec sc.textFile() et parser chaque ligne (json.loads).
+2. Avec filter, garder uniquement les transactions COMPLETED.
+3. Avec map + reduceByKey, calculer le montant total encaissé par ville.
+4. Calculer le montant moyen par transaction et par ville (somme et nombre en un seul passage,
+avec reduceByKey ou aggregateByKey).
+5. Aﬀicher le top 5 des commerçants par nombre de paiements validés (takeOrdered ou sortBy +
+take).
+6. Aﬀicher le lineage avec toDebugString() et indiquer quelles opérations sont des transformations
+(lazy) et lesquelles sont des actions.
+7. Dans le rapport : capture du DAG dans Spark UI, nombre de stages, et explication du shuffle
+provoqué par reduceByKey. Expliquer comment le lineage permet la tolérance aux pannes.
+3.2.3 Résultat attendu
+Tableau du montant total et du montant moyen par ville, top 5 des commerçants, capture du
+DAG.
+3.3 Partie 3 : Spark SQL et DataFrames
+3.3.1 Objectif
+Refaire et enrichir l’analyse avec l’API structurée.
+3.3.2 Mise en place technique
+1. Lire transactions_history.jsonl et merchants.json en DataFrames avec un schéma explicite
+(StructType), sans inférence.
+2. Refaire le calcul de la Partie 2 (montant par ville) avec l’API DataFrame, puis en SQL
+(createOrReplaceTempView + spark.sql).
+3. Joindre les paiements P2M au référentiel merchants et calculer le montant encaissé par catégorie
+et par ville.
+4. Écrire une UDF amount_band(amount_mad) qui retourne micro (< 50 MAD), standard (50
+à 2 000 MAD) ou eleve (> 2 000 MAD). Comparer ensuite avec une version sans UDF
+(when/otherwise) et expliquer pourquoi la seconde est plus performante.
+5. Écrire le résultat nettoyé en Parquet dans lake/silver/transactions_history/, partitionné
+par city.
+6. Exécuter explain(True) sur la jointure et identifier dans le rapport : le plan logique, le plan op-
+timisé par Catalyst et la stratégie de jointure physique (BroadcastHashJoin ou SortMergeJoin).
+7. Dans le rapport : comparer RDD, DataFrame et Dataset (typage, optimisation Cata-
+lyst/Tungsten) en vous appuyant sur les temps d’exécution mesurés en Parties 2 et 3.
+3.3.3 Résultat attendu
+Fichiers Parquet partitionnés visibles dans MinIO, sortie de explain(True) commentée.
+3.4 Partie 4 : Structured Streaming depuis Kafka
+3.4.1 Objectif
+Passer du batch au temps réel. Lancer producer.py --mode kafka --rate 20 (20 événements
+par seconde).
+3.4.2 Mise en place technique
+1. Lire le topic transactions avec spark.readStream.format("kafka").
+2. Convertir la colonne value en colonnes typées avec from_json et le schéma de la Partie 3.
+3. Aﬀicher le flux brut dans un sink console (outputMode("append")).
+4. Écrire en parallèle le flux brut (JSON) dans lake/bronze/transactions_raw/ avec un check-
+Page 4
+=== PAGE 6 ===
+Écosystème Big Data 2 5ème année EMSI
+point dédié.
+5. Calculer le nombre de transactions par ville et par statut, aﬀiché en console en
+outputMode("complete").
+6. Ajouter un watermark de 10 minutes sur event_time et expliquer, avec un exemple tiré de vos
+logs, ce que devient un événement arrivant avec 15 minutes de retard.
+7. Dans le rapport : expliquer le modèle source → transformation → sink (table infi-
+nie), la différence entre micro-batch (trigger(processingTime=...)) et traitement continu
+(trigger(continuous=...)) et les trois modes de sortie (append, update, complete).
+3.4.3 Résultat attendu
+Captures du sink console avec plusieurs micro-batches successifs, fichiers JSON dans la couche
+Bronze.
+3.5 Partie 5 : Pipeline de production Spark–Kafka
+3.5.1 Objectif
+Produire des indicateurs fiables et durables.
+3.5.2 Mise en place technique
+1. Nettoyage et dédoublonnage : supprimer les doublons avec dropDuplicates(["tx_id",
+"status"]) combiné au watermark.
+2. Enrichissement : joindre le flux au référentiel statique merchants (jointure stream-static) et
+ajouter la colonne amount_band.
+3. Sink Silver : écrire le flux enrichi en Parquet dans lake/silver/transactions_clean/, parti-
+tionné par city et date.
+4. Fenêtrage : calculer par ville :
+— fenêtre tumbling de 10 minutes : nombre de transactions et montant total ;
+— fenêtre sliding de 10 minutes glissant toutes les 5 minutes : taux de rejet (REJECTED / total) ;
+— fenêtre session (session_window, inactivité de 5 minutes) par device_id : durée de la session
+et nombre de transactions par session.
+5. Sink Gold : écrire les KPI de la fenêtre tumbling en Delta Lake dans
+lake/gold/kpi_city_10min/, puis les relire en batch et aﬀicher l’historique de la table
+(DESCRIBE HISTORY).
+6. Offsets et consumer groups : arrêter la requête, laisser le producteur tourner 2 minutes, puis
+redémarrer. Montrer que le traitement reprend au bon offset grâce au checkpoint (contenu du
+dossier checkpoints/.../offsets). Comparer avec kafka-consumer-groups.sh --describe.
+7. Dans le rapport : expliquer comment le pipeline garantit l’exactly-once (source rejouable, check-
+point, sink idempotent ou transactionnel) et pourquoi un sink console ne l’offre pas.
+3.5.3 Résultat attendu
+Table Delta Gold consultable, preuve de reprise après arrêt sans perte ni doublon (comptage avant
+et après redémarrage).
+3.6 Partie 6 : Analyse de graphes avec GraphX et GraphFrames
+3.6.1 Objectif
+Construire et analyser un graphe comptes–appareils–bénéficiaires issu des transactions SahlPay.
+Utiliser GraphFrames avec les DataFrames Spark et GraphX avec l’API Scala/RDD pour mesurer
+la connectivité, explorer des motifs de transfert et repérer les réseaux suspects.
+3.6.2 Mise en place technique
+1. Préparer les données : à partir de la couche Silver, générer des jeux de sommets wallets,
+devices et merchants, puis les relations USES_DEVICE (compte → appareil), PAYS (compte →
+commerçant) et TRANSFERS_TO (compte → compte), agrégées avec le nombre et le montant total
+des transactions. Fournir type et identifiants stables pour chaque sommet ; exclure les arêtes
+orphelines (extrémité absente des sommets).
+2. GraphFrames (PySpark) : charger les sommets et arêtes dans deux DataFrames (colonnes
+id, src, dst) et créer un GraphFrame(vertices, edges). Contrôler les nombres de sommets et
+d’arêtes par type, ainsi que l’absence d’arêtes orphelines.
+Page 5
+=== PAGE 7 ===
+Écosystème Big Data 2 5ème année EMSI
+3. Motifs avec GraphFrames : utiliser find() pour rechercher les appareils partagés par plusieurs
+comptes ((a)-[]->(d); (b)-[]->(d)), les transferts circulaires ((a)-[]->(b); (b)-[]->(c);
+(c)-[]->(a)) et les chaînes compte → compte → commerçant. Calculer les degrés (inDegrees,
+outDegrees) et repérer les comptes qui reçoivent de nombreux virements (comptes collecteurs).
+4. GraphX (Scala) : exporter les mêmes tables en Parquet, associer à chaque sommet un
+VertexId numérique unique (Long) et construire un Graph(verticesRDD, edgesRDD) avec
+org.apache.spark.graphx. Calculer degrees, connectedComponents et pageRank sur le graphe
+des transferts.
+5. Comparer les analyses : rapprocher, sur un même sous-graphe, les degrés obtenus par GraphX
+et GraphFrames ; commenter les différences d’API (RDD/Scala vs DataFrames/PySpark), de
+résultats et de temps d’exécution. Interpréter la centralité comme un indicateur de structure, non
+comme une preuve automatique de fraude.
+6. Identifier les anomalies : définir des seuils explicites (nombre de comptes par appareil, nombre
+de virements reçus, taille des composantes connexes, présence de cycles) et produire une liste
+motivée des cas inhabituels. Vérifier séparément que les scénarios injectés par producer.py sont
+retrouvés et estimer le nombre de faux positifs.
+7. Restituer : écrire les indicateurs et motifs en Parquet sous lake/gold/graph_analysis/, parti-
+tionnés par type d’anomalie. Fournir une représentation visuelle d’un sous-graphe suspect et des
+métriques pouvant être aﬀichées dans le tableau de bord conformité.
+8. Dans le rapport : fournir les schémas sommets/arêtes, les captures des deux analyses, les résultats
+obtenus et leurs limites. Documenter les versions compatibles de Spark, Scala et GraphFrames,
+l’ajout du package GraphFrames et le lancement du code GraphX en Scala.
+3.6.3 Résultat attendu
+Deux analyses reproductibles sur un même graphe de transactions : motifs et degrés avec Graph-
+Frames, métriques et algorithmes avec GraphX ; liste motivée des cas suspects, comparaison commen-
+tée et exports Parquet accompagnés d’une visualisation.
+4 Délivrable et date de rendu
+Le projet est rendu en deux jalons. Tout retard entraîne une pénalité de 2 points par jour.
+— Jalon 1 : Parties 1, 2 et 3 (batch), la date d’échéance est le 22/11/2026.
+— Jalon 2 : Parties 4, 5 et 6 (streaming, GraphX et GraphFrames) + soutenance, la date d’échéance
+est le 20/12/2026.
+4.1 Éléments à rendre
+1. Dépôt Git (GitHub ou GitLab) contenant le docker-compose.yml, les scripts ou notebooks
+PySpark des parties 1–5, le traitement GraphFrames en PySpark, le traitement GraphX en Scala,
+ainsi qu’un README.md de lancement (versions et dépendances incluses).
+2. Rapport PDF (10 pages maximum) répondant aux questions théoriques et commentant les
+expérimentations des six parties.
+3. Captures et preuves obligatoires :
+— Spark Master UI avec les deux Workers actifs ;
+— DAG et stages Spark UI (Parties 2 et 3) ;
+— sortie de explain(True) (Partie 3) ;
+— sink console avec plusieurs micro-batches (Partie 4) ;
+— mc ls --recursive local/lake/ : couches Bronze, Silver et Gold ;
+— DESCRIBE HISTORY sur la table Delta Gold ;
+— kafka-consumer-groups.sh --describe (Partie 5) ;
+— Partie 6 : modèle du graphe, motif GraphFrames (appareil partagé ou cycle de transferts),
+résultat d’un algorithme GraphX, liste des cas suspects, comparaison des degrés et exports
+Parquet.
+4. Soutenance de 10 minutes : démonstration du pipeline streaming et de l’analyse de graphes,
+puis questions individuelles.
+Page 6

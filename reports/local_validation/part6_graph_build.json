@@ -1,0 +1,18 @@
+{
+  "generated_at": "2026-12-03T00:33:02.219717+00:00",
+  "host": "vm",
+  "data": {
+    "silver_path": "/tmp/lake/silver/transactions_history",
+    "vertices_by_type": {
+      "wallet": 2147,
+      "device": 2098,
+      "merchant": 300
+    },
+    "edges_by_relationship": {
+      "USES_DEVICE": 2144,
+      "PAYS": 8631,
+      "TRANSFERS_TO": 4018
+    },
+    "orphan_edges_excluded": 0
+  }
+}

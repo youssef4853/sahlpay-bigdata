@@ -1,0 +1,128 @@
+{
+  "generated_at": "2026-12-03T00:23:46.719760+00:00",
+  "host": "vm",
+  "data": {
+    "input": "/tmp/lake/bronze/history/transactions_history.jsonl",
+    "time_total_by_city_s": 3.107,
+    "stages_total_by_city": [
+      {
+        "job_id": 0,
+        "status": "SUCCEEDED",
+        "stage_ids": [
+          0,
+          1
+        ],
+        "num_stages": 2
+      }
+    ],
+    "time_avg_by_city_s": 0.736,
+    "stages_avg_by_city": [
+      {
+        "job_id": 1,
+        "status": "SUCCEEDED",
+        "stage_ids": [
+          2,
+          3
+        ],
+        "num_stages": 2
+      }
+    ],
+    "by_city": [
+      {
+        "city": "Agadir",
+        "total_amount": 352125.29,
+        "nb_tx": 1135,
+        "avg_amount": 310.24
+      },
+      {
+        "city": "Casablanca",
+        "total_amount": 1203677.22,
+        "nb_tx": 4456,
+        "avg_amount": 270.13
+      },
+      {
+        "city": "Fes",
+        "total_amount": 374063.22,
+        "nb_tx": 1411,
+        "avg_amount": 265.11
+      },
+      {
+        "city": "Kenitra",
+        "total_amount": 275087.29,
+        "nb_tx": 847,
+        "avg_amount": 324.78
+      },
+      {
+        "city": "Marrakech",
+        "total_amount": 406648.57,
+        "nb_tx": 1462,
+        "avg_amount": 278.15
+      },
+      {
+        "city": "Meknes",
+        "total_amount": 256871.85,
+        "nb_tx": 946,
+        "avg_amount": 271.53
+      },
+      {
+        "city": "Oujda",
+        "total_amount": 211514.51,
+        "nb_tx": 745,
+        "avg_amount": 283.91
+      },
+      {
+        "city": "Rabat",
+        "total_amount": 554463.51,
+        "nb_tx": 2002,
+        "avg_amount": 276.95
+      },
+      {
+        "city": "Tanger",
+        "total_amount": 425467.27,
+        "nb_tx": 1615,
+        "avg_amount": 263.45
+      },
+      {
+        "city": "Tetouan",
+        "total_amount": 198510.65,
+        "nb_tx": 725,
+        "avg_amount": 273.81
+      }
+    ],
+    "time_top5_s": 0.843,
+    "stages_top5": [
+      {
+        "job_id": 2,
+        "status": "SUCCEEDED",
+        "stage_ids": [
+          5,
+          4
+        ],
+        "num_stages": 2
+      }
+    ],
+    "top5_merchants": [
+      [
+        "M-002",
+        320
+      ],
+      [
+        "M-007",
+        197
+      ],
+      [
+        "M-003",
+        180
+      ],
+      [
+        "M-001",
+        161
+      ],
+      [
+        "M-029",
+        159
+      ]
+    ],
+    "corrupt_lines": 0
+  }
+}

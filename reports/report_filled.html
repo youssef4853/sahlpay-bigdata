@@ -1,0 +1,123 @@
+<!doctype html><html><head><meta charset="utf-8"><title>SahlPay Report</title>
+<style>body{font-family:Arial, sans-serif;max-width:1000px;margin:24px auto;line-height:1.35;font-size:12px;} table{border-collapse:collapse;width:100%;margin:8px 0;} th,td{border:1px solid #888;padding:4px 6px;vertical-align:top;} h1{font-size:20px;} h2{font-size:15px;margin-top:14px;} code,pre{background:#f6f6f6;} .note{color:#444;}</style></head><body>
+<h1>SahlPay.ma ? Rapport de projet (valeurs mesur?es)</h1>
+<p>**Projet:** Plateforme Big Data SahlPay.ma (?cosyst?me Big Data 2, EMSI 2026-2027)</p>
+<p>**Note:** Ce rapport contient uniquement des valeurs issues d&#x27;ex?cutions r?elles enregistr?es dans `results/`. Les preuves manquantes sont signal?es explicitement.</p>
+<div style="height:6px"></div>
+<h2>1. Introduction et objectifs</h2>
+<p>SahlPay.ma (fictif) g?re des paiements P2M (QR) et transferts P2P. La cha?ne Big Data est analytique et compl?mentaire ? PostgreSQL (non remplac?). Objectifs: indicateurs par ville/cat?gorie, taux de rejet, fen?tres temporelles, reprise apr?s panne, analyse de graphes comptes-appareils-b?n?ficiaires.</p>
+<div style="height:6px"></div>
+<h2>2. Architecture et environnement technique</h2>
+<p>Flux: `producer -&gt; Kafka (KRaft, topic transactions, 3 partitions) -&gt; Spark Structured Streaming -&gt; MinIO (Bronze/Silver/Gold Delta) -&gt; GraphFrames/GraphX -&gt; indicateurs conformit?`.</p>
+<div style="height:6px"></div>
+<table>
+<tr><th>Composant</th><th>Version / config mesur?e</th></tr>
+<tr><td>Apache Spark</td><td>3.5.3 (Scala 2.12, Java 17)</td></tr>
+<tr><td>Master</td><td>spark://spark-master:7077</td></tr>
+<tr><td>Workers</td><td>2 workers ALIVE, 2 cores total (capture JSON Master UI)</td></tr>
+<tr><td>defaultParallelism</td><td>2</td></tr>
+<tr><td>Kafka</td><td>3.8.0 (KRaft), topic `transactions`, 3 partitions</td></tr>
+<tr><td>MinIO</td><td>bucket `lake` (S3A s3a://lake)</td></tr>
+<tr><td>Delta Lake</td><td>delta-spark 3.2.1</td></tr>
+<tr><td>GraphFrames</td><td>0.8.3-spark3.5-s_2.12</td></tr>
+<tr><td>GraphX</td><td>spark-graphx_2.12 (Spark 3.5.3)</td></tr>
+</table>
+<div style="height:6px"></div>
+<p>Ports h?te (remappage Windows): Spark UI 18080, MinIO 19001/19000, Jupyter 18888, Kafka bootstrap 19094.</p>
+<div style="height:6px"></div>
+<h2>3. Partie 1 ? Cluster et positionnement de Spark</h2>
+<p>**R?les (d?ploiement r?el):** Driver = processus `spark-submit` (spark-master) h?bergeant SparkContext, planifie DAG/t?ches; Executors = JVM sur les 2 workers, ex?cutent t?ches + cache/shuffle; Cluster Manager = Standalone `spark://spark-master:7077`; SparkContext = point d&#x27;entr?e connect? au Master (appName=`SahlPay-Part1-ClusterCheck`).</p>
+<div style="height:6px"></div>
+<p>**Limites MapReduce/Hadoop corrig?es:** (1) ?critures disque entre ?tapes -&gt; Spark encha?ne transformations en m?moire/DAG (Partie 2: filter/map/reduceByKey sans mat?rialisation disque interm?diaire); (2) pas de traitement continu natif/it?ratif interactif -&gt; Structured Streaming Kafka + micro-batch/fen?tres watermark (Parties 4-5) et r?utilisation des DataFrames cach?s.</p>
+<div style="height:6px"></div>
+<p>Preuves: `results/part1_cluster.json`; `reports/screenshots/01_master_ui.json` (2 workers ALIVE); `reports/screenshots/topic_describe.txt` (3 partitions). *Capture PNG UI manquante.*</p>
+<div style="height:6px"></div>
+<h2>4. Partie 2 ? Spark Core RDD</h2>
+<p>Source: `s3a://lake/bronze/history/transactions_history.jsonl` (50 000 transactions). Temps mesur?: total par ville 7.113 s (2 stages), avg 0.945 s, top5 0.78 s.</p>
+<div style="height:6px"></div>
+<table>
+<tr><th>Ville</th><th>Montant total</th><th>Nb tx</th><th>Moyenne</th></tr>
+<tr><td>Agadir</td><td>352125.29</td><td>1135</td><td>310.24</td></tr>
+<tr><td>Casablanca</td><td>1203677.22</td><td>4456</td><td>270.13</td></tr>
+<tr><td>Fes</td><td>374063.22</td><td>1411</td><td>265.11</td></tr>
+<tr><td>Kenitra</td><td>275087.29</td><td>847</td><td>324.78</td></tr>
+<tr><td>Marrakech</td><td>406648.57</td><td>1462</td><td>278.15</td></tr>
+<tr><td>Meknes</td><td>256871.85</td><td>946</td><td>271.53</td></tr>
+<tr><td>Oujda</td><td>211514.51</td><td>745</td><td>283.91</td></tr>
+<tr><td>Rabat</td><td>554463.51</td><td>2002</td><td>276.95</td></tr>
+<tr><td>Tanger</td><td>425467.27</td><td>1615</td><td>263.45</td></tr>
+<tr><td>Tetouan</td><td>198510.65</td><td>725</td><td>273.81</td></tr>
+</table>
+<div style="height:6px"></div>
+<p>Top 5 marchands (P2M COMPLETED):</p>
+<table>
+<tr><th>Merchant</th><th>Nb paiements</th></tr>
+<tr><td>M-002</td><td>320</td></tr>
+<tr><td>M-007</td><td>197</td></tr>
+<tr><td>M-003</td><td>180</td></tr>
+<tr><td>M-001</td><td>161</td></tr>
+<tr><td>M-029</td><td>159</td></tr>
+</table>
+<div style="height:6px"></div>
+<p>Transformations (lazy): `textFile`, `map` (parse), `filter` (COMPLETED), `map/reduceByKey`, `aggregateByKey`. Actions: `collect`, `takeOrdered`/`count`. Shuffle: `reduceByKey` combine c?t? map puis shuffle des paires par cl? avant r?duction; observ? via jobs ? 2 stages. Tol?rance pannes: lineage RDD (`toDebugString`) permet de recalculer uniquement les partitions perdues.</p>
+<p>*Preuve DAG/stages UI manquante.*</p>
+<div style="height:6px"></div>
+<h2>5. Partie 3 ? Spark SQL &amp; DataFrames</h2>
+<p>Lecture JSON avec sch?mas explicites (`StructType`). DataFrame/SQL/RDD coh?rents. Jointure P2M/merchants: montant collect? par cat?gorie et ville (voir `results/part3_dataframe.json`).</p>
+<div style="height:6px"></div>
+<p>UDF `amount_band` vs `when/otherwise` (mesur?):</p>
+<table>
+<tr><th>Jeu</th><th>Lignes</th><th>UDF median (s)</th><th>Natif median (s)</th></tr>
+<tr><td>1x</td><td>50000</td><td>0.712</td><td>0.443</td></tr>
+<tr><td>16x</td><td>800000</td><td>4.041</td><td>0.767</td></tr>
+</table>
+<div style="height:6px"></div>
+<p>Natif plus rapide (Catalyst optimise/fusionne, pas de s?rialisation JVM&lt;-&gt;Python UDF). `explain(True)` (captur?): plan logique/optimis?/physique montre **BroadcastHashJoin** (merchants broadcast) avec filtres pouss?s; variante sans broadcast =&gt; plan physique diff?rent (shuffle join). Parquet Silver: `lake/silver/transactions_history/` partitionn? par `city` (confirm? MinIO).</p>
+<p>RDD vs DataFrame vs Dataset: RDD bas niveau sans optimiseur; DataFrame = sch?ma + Catalyst/Tungsten (plus efficace); Dataset = typage Scala/Java (absent PySpark).</p>
+<div style="height:6px"></div>
+<h2>6. Partie 4 ? Structured Streaming depuis Kafka</h2>
+<p>Impl?ment? (`spark/streaming/part4_streaming.py`): source Kafka `transactions`, `from_json` sch?ma explicite, console append, Bronze JSON `lake/bronze/transactions_raw/` + checkpoint `checkpoints/part4_bronze`, agr?gation ville/statut (complete), fen?tre watermark 10 min. </p>
+<p>Preuves: Bronze raw + checkpoints pr?sents (`reports/screenshots/11_mc_ls.txt`). </p>
+<p>**Manquant:** capture console multi micro-batches; preuve late-event 15 min (`scripts/inject_late_event.py --bootstrap localhost:19094`) avec `[PROGRESS late_demo]` (watermark/`numRowsDroppedByWatermark`).</p>
+<p>Concepts: table infinie; micro-batch (trigger processingTime) vs continuous; modes append/update/complete.</p>
+<div style="height:6px"></div>
+<h2>7. Partie 5 ? Pipeline production, exactly-once, tol?rance aux pannes</h2>
+<p>Impl?ment? (`spark/streaming/part5_pipeline.py`): nettoyage/d?doublonnage `dropDuplicates([&quot;tx_id&quot;,&quot;status&quot;])` + watermark 10 min, enrichissement stream-static merchants + `amount_band`, Silver Parquet `lake/silver/transactions_clean/` partitionn? city/date, fen?tres tumbling 10 min, sliding 10/5 min (taux rejet), session 5 min par device; Gold Delta `lake/gold/kpi_city_10min/`.</p>
+<p>Preuves (`results/part5_verify_check.json`): Silver 22972 lignes (22972 distinctes), Gold windows=40 (initiated=7791, completed=7030, rejected=705), dernier offset `s3a://lake/checkpoints/part5_silver_v1/offsets/9`. `DESCRIBE HISTORY` captur? (`reports/screenshots/12_delta_history.txt`).</p>
+<p>**Manquant (critique):** preuve stop/2 min/restart avec comptages avant/apr?s, `offsets/` et `kafka-consumer-groups.sh --describe` (`scripts/recovery_demo.sh`, bootstrap `localhost:19094`).</p>
+<p>Exactly-once: source rejouable (offsets Kafka) + checkpoint (?tat+offsets) + sink idempotent/transactionnel (Parquet commit log, Delta log/MERGE). Console non exactly-once. Limites: producteur at-least-once, ?v?nements &gt; watermark ?cart?s, ?tat d?dup born?.</p>
+<div style="height:6px"></div>
+<h2>8. Partie 6 ? GraphFrames, GraphX et d?tection d&#x27;anomalies</h2>
+<p>**Mod?le:** sommets (id,type)=wallet/device/merchant; ar?tes (src,dst,relationship,transaction_count,total_amount)=USES_DEVICE,PAYS,TRANSFERS_TO; IDs stables; ar?tes orphelines exclues.</p>
+<div style="height:6px"></div>
+<p>Construction (`results/part6_graph_build.json`): wallet=2147, device=2098, merchant=300; USES_DEVICE=2144, PAYS=8631, TRANSFERS_TO=4018; orphan_edges_excluded=0.</p>
+<div style="height:6px"></div>
+<p>**GraphFrames:** motifs `find()` (appareils partag?s, cycles A-&gt;B-&gt;C-&gt;A, cha?ne compte-&gt;compte-&gt;marchand), degr?s, connectedComponents/PageRank. *Ex?cution relanc?e; confirmation des sorties components/pagerank/timings en cours (Docker instable).*</p>
+<div style="height:6px"></div>
+<p>**GraphX (Scala)** (`results/graphx_run.log`, jar `graphx/target/scala-2.12/sahlpay-graphx_2.12-1.0.0.jar`):</p>
+<p>wallet vertices mapped to Long ids: 2147</p>
+<p>GraphX graph: 2147 vertices, 4018 edges</p>
+<p>timings (s): degrees=1.074 connectedComponents=2.973 pageRank=12.564</p>
+<p>Top 10 PageRank: W-11825 (15.031), W-10137 (14.399), W-10235 (13.371), W-11934 (11.947), W-10179 (11.623), W-11802 (11.411), W-11838 (10.889), W-10237 (10.886), W-11930 (10.417), W-10152 (10.319)</p>
+<p>Largest connected components (transfer graph): 1865, 39, 38, 34, 3</p>
+<p>PageRank = indicateur structurel, pas une preuve de fraude.</p>
+<div style="height:6px"></div>
+<p>**Anomalies** (`results/part6_anomalies.json`, seuils `graphframes/thresholds.json`): </p>
+<div>? shared_device: injected=3, detected=3, TP=3, FP=0, recall=1.0, precision=1.0</div>
+<div>? collector: injected=3, detected=3, TP=3, FP=0, recall=1.0, precision=1.0</div>
+<div>? circular_transfer: injected=3, detected=3, TP=3, FP=0, recall=1.0, precision=1.0</div>
+<div>? large_component: injected=3, detected=3, TP=3, FP=0, recall=1.0, precision=1.0</div>
+<div style="height:6px"></div>
+<p>Seuils: {&quot;shared_device_min_accounts&quot;: 4, &quot;collector_min_senders&quot;: 20, &quot;collector_max_avg_amount&quot;: 100.0, &quot;component_min_size&quot;: 20, &quot;component_max_size&quot;: 500, &quot;cycle_min_edge_tx&quot;: 2}. Tailles composantes (top): [{&#x27;entity_id&#x27;: &#x27;W-10000&#x27;, &#x27;metric_value&#x27;: 1865}, {&#x27;entity_id&#x27;: &#x27;W-20082&#x27;, &#x27;metric_value&#x27;: 39}, {&#x27;entity_id&#x27;: &#x27;W-20036&#x27;, &#x27;metric_value&#x27;: 38}, {&#x27;entity_id&#x27;: &#x27;W-20128&#x27;, &#x27;metric_value&#x27;: 34}, {&#x27;entity_id&#x27;: &#x27;W-20030&#x27;, &#x27;metric_value&#x27;: 3}].</p>
+<p>Visualisation: `results/suspicious_subgraph.png`. Exports graph_analysis pr?sents (MinIO). </p>
+<p>**Comparaison GraphX vs GraphFrames:** `graphframes/compare_graphx_graphframes.py` pr?t; *? ex?cuter une fois graphframes_components/pagerank r?g?n?r?s* (m?me sous-graphe, degr?s mismatch=0 attendu, composantes, top-k PageRank, temps).</p>
+<div style="height:6px"></div>
+<h2>9. R?sultats, limites, conclusion</h2>
+<p>Mesures r?elles: cluster 2 workers/2 cores; batch 50k tx; Part 5 v?rifi?e (22972 silver distinct, 40 fen?tres gold). Limites: donn?es synth?tiques, seuils calibr?s sur g?n?rateur, cluster mono-machine, instabilit? Docker Desktop Windows (pipe 500/chemins), certaines preuves live (recovery/late-event/compare GraphFrames complet) ? recapturer. Pistes: `dropDuplicatesWithinWatermark`, producteur idempotent, dashboard conformit?.</p>
+<div style="height:6px"></div>
+<h2>Annexes (preuves)</h2>
+<div>? `results/part1_cluster.json`, `results/part2_rdd.json`, `results/part3_dataframe.json`</div>
+<div>? `results/part5_verify_check.json`, `reports/screenshots/12_delta_history.txt`</div>
+<div>? `results/part6_graph_build.json`, `results/part6_anomalies.json`, `results/graphx_run.log`, `results/suspicious_subgraph.png`</div>
+<div>? `reports/screenshots/01_master_ui.json`, `11_mc_ls.txt`, `06_explain.txt`</div>
+</body></html>

@@ -1,0 +1,12 @@
+.env
+data/
+results/*.json
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+graphx/target/
+graphx/project/target/
+graphx/project/project/
+ground_truth.json
+transactions_history.jsonl

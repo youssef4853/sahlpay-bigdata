@@ -1,0 +1,57 @@
+{
+  "generated_at": "2026-12-03T00:27:38.399764+00:00",
+  "host": "vm",
+  "data": {
+    "rows_raw": 50000,
+    "merchants": 300,
+    "band_bench_1x": {
+      "rows": 50000,
+      "udf_median_s": 0.544,
+      "udf_runs": [
+        0.62,
+        0.527,
+        0.544
+      ],
+      "native_median_s": 0.307,
+      "native_runs": [
+        0.328,
+        0.307,
+        0.274
+      ]
+    },
+    "band_bench_scaled": {
+      "rows": 800000,
+      "udf_median_s": 3.651,
+      "udf_runs": [
+        3.704,
+        3.651,
+        3.445
+      ],
+      "native_median_s": 0.644,
+      "native_runs": [
+        0.644,
+        0.625,
+        0.656
+      ]
+    },
+    "explain_default": "== Parsed Logical Plan ==\n'Aggregate ['category, city#22 AS merchant_city#4835], ['category, city#22 AS merchant_city#4835, sum('amount_mad) AS collected#4853]\n+- Join Inner, (payee_id#3 = merchant_id#20)\n   :- Filter ((type#1 = P2M) AND (status#7 = COMPLETED))\n   :  +- Relation [tx_id#0,type#1,payer_wallet#2,payee_id#3,device_id#4,city#5,channel#6,status#7,amount_mad#8,event_time#9] json\n   +- Relation [merchant_id#20,name#21,city#22,category#23,latitude#24,longitude#25] json\n\n== Analyzed Logical Plan ==\ncategory: string, merchant_city: string, collected: double\nAggregate [category#23, city#22], [category#23, city#22 AS merchant_city#4835, sum(amount_mad#8) AS collected#4853]\n+- Join Inner, (payee_id#3 = merchant_id#20)\n   :- Filter ((type#1 = P2M) AND (status#7 = COMPLETED))\n   :  +- Relation [tx_id#0,type#1,payer_wallet#2,payee_id#3,device_id#4,city#5,channel#6,status#7,amount_mad#8,event_time#9] json\n   +- Relation [merchant_id#20,name#21,city#22,category#23,latitude#24,longitude#25] json\n\n== Optimized Logical Plan ==\nAggregate [category#23, city#22], [category#23, city#22 AS merchant_city#4835, sum(amount_mad#8) AS collected#4853]\n+- Project [amount_mad#8, city#22, category#23]\n   +- Join Inner, (payee_id#3 = merchant_id#20)\n      :- Project [payee_id#3, amount_mad#8]\n      :  +- Filter (((isnotnull(type#1) AND isnotnull(status#7)) AND ((type#1 = P2M) AND (status#7 = COMPLETED))) AND isnotnull(payee_id#3))\n      :     +- Relation [tx_id#0,type#1,payer_wallet#2,payee_id#3,device_id#4,city#5,channel#6,status#7,amount_mad#8,event_time#9] json\n      +- Project [merchant_id#20, city#22, category#23]\n         +- Filter isnotnull(merchant_id#20)\n            +- Relation [merchant_id#20,name#21,city#22,category#23,latitude#24,longitude#25] json\n\n== Physical Plan ==\nAdaptiveSparkPlan isFinalPlan=false\n+- HashAggregate(keys=[category#23, city#22], functions=[sum(amount_mad#8)], output=[category#23, merchant_city#4835, collected#4853])\n   +- Exchange hashpartitioning(category#23, city#22, 8), ENSURE_REQUIREMENTS, [plan_id=1746]\n      +- HashAggregate(keys=[category#23, city#22], functions=[partial_sum(amount_mad#8)], output=[category#23, city#22, sum#4858])\n         +- Project [amount_mad#8, city#22, category#23]\n            +- BroadcastHashJoin [payee_id#3], [merchant_id#20], Inner, BuildRight, false\n               :- Project [payee_id#3, amount_mad#8]\n               :  +- Filter ((((isnotnull(type#1) AND isnotnull(status#7)) AND (type#1 = P2M)) AND (status#7 = COMPLETED)) AND isnotnull(payee_id#3))\n               :     +- FileScan json [type#1,payee_id#3,status#7,amount_mad#8] Batched: false, DataFilters: [isnotnull(type#1), isnotnull(status#7), (type#1 = P2M), (status#7 = COMPLETED), isnotnull(payee_..., Format: JSON, Location: InMemoryFileIndex(1 paths)[file:/tmp/lake/bronze/history/transactions_history.jsonl], PartitionFilters: [], PushedFilters: [IsNotNull(type), IsNotNull(status), EqualTo(type,P2M), EqualTo(status,COMPLETED), IsNotNull(paye..., ReadSchema: struct<type:string,payee_id:string,status:string,amount_mad:double>\n               +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=1741]\n                  +- Filter isnotnull(merchant_id#20)\n                     +- FileScan json [merchant_id#20,city#22,category#23] Batched: false, DataFilters: [isnotnull(merchant_id#20)], Format: JSON, Location: InMemoryFileIndex(1 paths)[file:/tmp/lake/bronze/reference/merchants.json], PartitionFilters: [], PushedFilters: [IsNotNull(merchant_id)], ReadSchema: struct<merchant_id:string,city:string,category:string>\n",
+    "explain_no_broadcast": "== Parsed Logical Plan ==\n'Aggregate ['category, city#22 AS merchant_city#4891], ['category, city#22 AS merchant_city#4891, sum('amount_mad) AS collected#4909]\n+- Join Inner, (payee_id#3 = merchant_id#20)\n   :- Filter ((type#1 = P2M) AND (status#7 = COMPLETED))\n   :  +- Relation [tx_id#0,type#1,payer_wallet#2,payee_id#3,device_id#4,city#5,channel#6,status#7,amount_mad#8,event_time#9] json\n   +- Relation [merchant_id#20,name#21,city#22,category#23,latitude#24,longitude#25] json\n\n== Analyzed Logical Plan ==\ncategory: string, merchant_city: string, collected: double\nAggregate [category#23, city#22], [category#23, city#22 AS merchant_city#4891, sum(amount_mad#8) AS collected#4909]\n+- Join Inner, (payee_id#3 = merchant_id#20)\n   :- Filter ((type#1 = P2M) AND (status#7 = COMPLETED))\n   :  +- Relation [tx_id#0,type#1,payer_wallet#2,payee_id#3,device_id#4,city#5,channel#6,status#7,amount_mad#8,event_time#9] json\n   +- Relation [merchant_id#20,name#21,city#22,category#23,latitude#24,longitude#25] json\n\n== Optimized Logical Plan ==\nAggregate [category#23, city#22], [category#23, city#22 AS merchant_city#4891, sum(amount_mad#8) AS collected#4909]\n+- Project [amount_mad#8, city#22, category#23]\n   +- Join Inner, (payee_id#3 = merchant_id#20)\n      :- Project [payee_id#3, amount_mad#8]\n      :  +- Filter (((isnotnull(type#1) AND isnotnull(status#7)) AND ((type#1 = P2M) AND (status#7 = COMPLETED))) AND isnotnull(payee_id#3))\n      :     +- Relation [tx_id#0,type#1,payer_wallet#2,payee_id#3,device_id#4,city#5,channel#6,status#7,amount_mad#8,event_time#9] json\n      +- Project [merchant_id#20, city#22, category#23]\n         +- Filter isnotnull(merchant_id#20)\n            +- Relation [merchant_id#20,name#21,city#22,category#23,latitude#24,longitude#25] json\n\n== Physical Plan ==\nAdaptiveSparkPlan isFinalPlan=false\n+- HashAggregate(keys=[category#23, city#22], functions=[sum(amount_mad#8)], output=[category#23, merchant_city#4891, collected#4909])\n   +- Exchange hashpartitioning(category#23, city#22, 8), ENSURE_REQUIREMENTS, [plan_id=1792]\n      +- HashAggregate(keys=[category#23, city#22], functions=[partial_sum(amount_mad#8)], output=[category#23, city#22, sum#4914])\n         +- Project [amount_mad#8, city#22, category#23]\n            +- SortMergeJoin [payee_id#3], [merchant_id#20], Inner\n               :- Sort [payee_id#3 ASC NULLS FIRST], false, 0\n               :  +- Exchange hashpartitioning(payee_id#3, 8), ENSURE_REQUIREMENTS, [plan_id=1784]\n               :     +- Project [payee_id#3, amount_mad#8]\n               :        +- Filter ((((isnotnull(type#1) AND isnotnull(status#7)) AND (type#1 = P2M)) AND (status#7 = COMPLETED)) AND isnotnull(payee_id#3))\n               :           +- FileScan json [type#1,payee_id#3,status#7,amount_mad#8] Batched: false, DataFilters: [isnotnull(type#1), isnotnull(status#7), (type#1 = P2M), (status#7 = COMPLETED), isnotnull(payee_..., Format: JSON, Location: InMemoryFileIndex(1 paths)[file:/tmp/lake/bronze/history/transactions_history.jsonl], PartitionFilters: [], PushedFilters: [IsNotNull(type), IsNotNull(status), EqualTo(type,P2M), EqualTo(status,COMPLETED), IsNotNull(paye..., ReadSchema: struct<type:string,payee_id:string,status:string,amount_mad:double>\n               +- Sort [merchant_id#20 ASC NULLS FIRST], false, 0\n                  +- Exchange hashpartitioning(merchant_id#20, 8), ENSURE_REQUIREMENTS, [plan_id=1785]\n                     +- Filter isnotnull(merchant_id#20)\n                        +- FileScan json [merchant_id#20,city#22,category#23] Batched: false, DataFilters: [isnotnull(merchant_id#20)], Format: JSON, Location: InMemoryFileIndex(1 paths)[file:/tmp/lake/bronze/reference/merchants.json], PartitionFilters: [], PushedFilters: [IsNotNull(merchant_id)], ReadSchema: struct<merchant_id:string,city:string,category:string>\n",
+    "uses_broadcast_default": true,
+    "uses_smj_when_disabled": true,
+    "rdd_median_s": 0.628,
+    "rdd_runs": [
+      1.45,
+      0.628,
+      0.552
+    ],
+    "df_median_s": 0.519,
+    "df_runs": [
+      0.519,
+      0.644,
+      0.493
+    ],
+    "rows_silver": 49063,
+    "silver_path": "/tmp/lake/silver/transactions_history",
+    "duplicates_removed": 937
+  }
+}
