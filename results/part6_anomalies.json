@@ -1,0 +1,198 @@
+{
+  "generated_at": "2026-12-24T07:46:11.296948+00:00",
+  "host": "spark-master",
+  "data": {
+    "thresholds": {
+      "shared_device_min_accounts": 4,
+      "collector_min_senders": 20,
+      "collector_max_avg_amount": 100.0,
+      "component_min_size": 20,
+      "component_max_size": 500,
+      "cycle_min_edge_tx": 2
+    },
+    "components_backend": "graphframes",
+    "component_size_distribution_top10": [
+      {
+        "entity_id": "W-10000",
+        "metric_value": 1865
+      },
+      {
+        "entity_id": "W-20082",
+        "metric_value": 39
+      },
+      {
+        "entity_id": "W-20036",
+        "metric_value": 38
+      },
+      {
+        "entity_id": "W-20128",
+        "metric_value": 34
+      },
+      {
+        "entity_id": "W-20030",
+        "metric_value": 3
+      },
+      {
+        "entity_id": "W-20033",
+        "metric_value": 3
+      },
+      {
+        "entity_id": "W-20027",
+        "metric_value": 3
+      }
+    ],
+    "evaluation": {
+      "shared_device": {
+        "injected": 3,
+        "detected": 3,
+        "true_positives": 3,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "collector": {
+        "injected": 3,
+        "detected": 3,
+        "true_positives": 3,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "circular_transfer": {
+        "injected": 3,
+        "detected": 3,
+        "true_positives": 3,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "large_component": {
+        "injected": 3,
+        "detected": 3,
+        "true_positives": 3,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "recall": 1.0,
+        "precision": 1.0
+      }
+    },
+    "sensitivity": [
+      {
+        "parameter": "shared_device_min_accounts",
+        "value": 2,
+        "detected": 25,
+        "tp": 3,
+        "fp": 22,
+        "recall": 1.0
+      },
+      {
+        "parameter": "shared_device_min_accounts",
+        "value": 3,
+        "detected": 3,
+        "tp": 3,
+        "fp": 0,
+        "recall": 1.0
+      },
+      {
+        "parameter": "shared_device_min_accounts",
+        "value": 4,
+        "detected": 3,
+        "tp": 3,
+        "fp": 0,
+        "recall": 1.0
+      },
+      {
+        "parameter": "shared_device_min_accounts",
+        "value": 6,
+        "detected": 3,
+        "tp": 3,
+        "fp": 0,
+        "recall": 1.0
+      },
+      {
+        "parameter": "shared_device_min_accounts",
+        "value": 10,
+        "detected": 0,
+        "tp": 0,
+        "fp": 0,
+        "recall": 0.0
+      },
+      {
+        "parameter": "collector_min_senders",
+        "value": 10,
+        "detected": 3,
+        "tp": 3,
+        "fp": 0,
+        "recall": 1.0
+      },
+      {
+        "parameter": "collector_min_senders",
+        "value": 15,
+        "detected": 3,
+        "tp": 3,
+        "fp": 0,
+        "recall": 1.0
+      },
+      {
+        "parameter": "collector_min_senders",
+        "value": 20,
+        "detected": 3,
+        "tp": 3,
+        "fp": 0,
+        "recall": 1.0
+      },
+      {
+        "parameter": "collector_min_senders",
+        "value": 30,
+        "detected": 3,
+        "tp": 3,
+        "fp": 0,
+        "recall": 1.0
+      },
+      {
+        "parameter": "collector_min_senders",
+        "value": 40,
+        "detected": 0,
+        "tp": 0,
+        "fp": 0,
+        "recall": 0.0
+      },
+      {
+        "parameter": "cycle_min_edge_tx",
+        "value": 1,
+        "detected": 5,
+        "tp": 3,
+        "fp": 2,
+        "recall": 1.0
+      },
+      {
+        "parameter": "cycle_min_edge_tx",
+        "value": 2,
+        "detected": 3,
+        "tp": 3,
+        "fp": 0,
+        "recall": 1.0
+      },
+      {
+        "parameter": "cycle_min_edge_tx",
+        "value": 3,
+        "detected": 3,
+        "tp": 3,
+        "fp": 0,
+        "recall": 1.0
+      },
+      {
+        "parameter": "cycle_min_edge_tx",
+        "value": 5,
+        "detected": 3,
+        "tp": 3,
+        "fp": 0,
+        "recall": 1.0
+      }
+    ],
+    "figure": "/opt/sahlpay/results/suspicious_subgraph.png"
+  }
+}

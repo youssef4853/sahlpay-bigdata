@@ -1,0 +1,161 @@
+﻿# SahlPay Part 5 F - recovery proof (fresh stack, fresh data)
+
+### 1. producer ON (20 ev/s) + pipeline run #1 (180 s, then clean stop; checkpoint kept)
+> docker compose exec -T spark-master /opt/spark/bin/spark-submit --master spark://spark-master:7077 --deploy-mode client --driver-memory 1g /opt/sahlpay/spark/streaming/part5_pipeline.py --run-seconds 180 --starting earliest
+Started: ['rejection_sliding', 'gold_kpi', 'device_sessions', 'silver_clean']
+Queries stopped cleanly (checkpoints kept).
+
+
+### 2. state AFTER stop (before restart)
+> docker compose exec -T spark-master /opt/spark/bin/spark-submit --master spark://spark-master:7077 --deploy-mode client --driver-memory 1g /opt/sahlpay/spark/streaming/part5_verify.py --label after_stop --history
+[after_stop] silver_rows=7535 silver_distinct(tx_id,status)=7535 duplicates=0
+[after_stop] gold totals: {'initiated': 25, 'completed': 14, 'rejected': 0, 'windows': 9}
++-------+-------------------+---------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+|version|timestamp          |operation|operationMetrics                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
++-------+-------------------+---------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+|1      |2026-12-24 06:47:10|MERGE    |{numTargetRowsCopied -> 0, numTargetRowsDeleted -> 0, numTargetFilesAdded -> 4, numTargetBytesAdded -> 9077, numTargetBytesRemoved -> 0, numTargetDeletionVectorsAdded -> 0, numTargetRowsMatchedUpdated -> 0, executionTimeMs -> 57118, numTargetRowsInserted -> 9, numTargetRowsMatchedDeleted -> 0, numTargetDeletionVectorsUpdated -> 0, scanTimeMs -> 46027, numTargetRowsUpdated -> 0, numOutputRows -> 9, numTargetDeletionVectorsRemoved -> 0, numTargetRowsNotMatchedBySourceUpdated -> 0, numTargetChangeFilesAdded -> 0, numSourceRows -> 9, numTargetFilesRemoved -> 0, numTargetRowsNotMatchedBySourceDeleted -> 0, rewriteTimeMs -> 6194}|
+|0      |2026-12-24 06:46:03|WRITE    |{numFiles -> 1, numOutputRows -> 0, numOutputBytes -> 875}                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
++-------+-------------------+---------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+[after_stop] latest offsets file: s3a://lake/checkpoints/part5_silver_v1/offsets/7
+v1
+{"batchWatermarkMs":1798094204000,"batchTimestampMs":1798094841990,"conf":{"spark.sql.streaming.stateStore.providerClass":"org.apache.spark.sql.execution.streaming.state.HDFSBackedStateStoreProvider","spark.sql.streaming.join.stateFormatVersion":"2","spark.sql.streaming.stateStore.compression.codec":"lz4","spark.sql.streaming.stateStore.rocksdb.formatVersion":"5","spark.sql.streaming.statefulOperator.useStrictDistribution":"true","spark.sql.streaming.flatMapGroupsWithState.stateFormatVersion":"2","spark.sql.streaming.multipleWatermarkPolicy":"min","spark.sql.streaming.aggregation.stateFormatVersion":"2","spark.sql.shuffle.partitions":"6"}}
+{"transactions":{"2":2641,"1":2879,"0":2946}}
+[evidence] saved /opt/sahlpay/results/part5_verify_after_stop.json
+
+
+### 2b. kafka offsets after stop
+> docker compose exec -T kafka /opt/kafka/bin/kafka-get-offsets.sh --bootstrap-server kafka:9092 --topic transactions
+transactions:0:3736
+transactions:1:3665
+transactions:2:3499
+
+
+### 3. producer keeps running for 2 minutes while the pipeline is DOWN
+
+### 3b. kafka offsets after 2 minutes down
+> docker compose exec -T kafka /opt/kafka/bin/kafka-get-offsets.sh --bootstrap-server kafka:9092 --topic transactions
+transactions:0:4525
+transactions:1:4487
+transactions:2:4360
+
+
+### 4. restart with the SAME checkpoint (--starting ignored: checkpoint decides)
+> docker compose exec -T spark-master /opt/spark/bin/spark-submit --master spark://spark-master:7077 --deploy-mode client --driver-memory 1g /opt/sahlpay/spark/streaming/part5_pipeline.py --run-seconds 180 --starting earliest
+Started: ['rejection_sliding', 'gold_kpi', 'device_sessions', 'silver_clean']
+Queries stopped cleanly (checkpoints kept).
+
+
+### 5. state AFTER restart + checkpoint offsets
+> docker compose exec -T spark-master /opt/spark/bin/spark-submit --master spark://spark-master:7077 --deploy-mode client --driver-memory 1g /opt/sahlpay/spark/streaming/part5_verify.py --label after_restart --history
+[after_restart] silver_rows=15644 silver_distinct(tx_id,status)=15644 duplicates=0
+[after_restart] gold totals: {'initiated': 25, 'completed': 14, 'rejected': 0, 'windows': 9}
++-------+-------------------+---------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+|version|timestamp          |operation|operationMetrics                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
++-------+-------------------+---------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+|1      |2026-12-24 06:47:10|MERGE    |{numTargetRowsCopied -> 0, numTargetRowsDeleted -> 0, numTargetFilesAdded -> 4, numTargetBytesAdded -> 9077, numTargetBytesRemoved -> 0, numTargetDeletionVectorsAdded -> 0, numTargetRowsMatchedUpdated -> 0, executionTimeMs -> 57118, numTargetRowsInserted -> 9, numTargetRowsMatchedDeleted -> 0, numTargetDeletionVectorsUpdated -> 0, scanTimeMs -> 46027, numTargetRowsUpdated -> 0, numOutputRows -> 9, numTargetDeletionVectorsRemoved -> 0, numTargetRowsNotMatchedBySourceUpdated -> 0, numTargetChangeFilesAdded -> 0, numSourceRows -> 9, numTargetFilesRemoved -> 0, numTargetRowsNotMatchedBySourceDeleted -> 0, rewriteTimeMs -> 6194}|
+|0      |2026-12-24 06:46:03|WRITE    |{numFiles -> 1, numOutputRows -> 0, numOutputBytes -> 875}                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
++-------+-------------------+---------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+[after_restart] latest offsets file: s3a://lake/checkpoints/part5_silver_v1/offsets/14
+v1
+{"batchWatermarkMs":1798094613000,"batchTimestampMs":1798095229676,"conf":{"spark.sql.streaming.stateStore.providerClass":"org.apache.spark.sql.execution.streaming.state.HDFSBackedStateStoreProvider","spark.sql.streaming.join.stateFormatVersion":"2","spark.sql.streaming.stateStore.compression.codec":"lz4","spark.sql.streaming.stateStore.rocksdb.formatVersion":"5","spark.sql.streaming.statefulOperator.useStrictDistribution":"true","spark.sql.streaming.flatMapGroupsWithState.stateFormatVersion":"2","spark.sql.streaming.multipleWatermarkPolicy":"min","spark.sql.streaming.aggregation.stateFormatVersion":"2","spark.sql.shuffle.partitions":"6"}}
+{"transactions":{"2":5367,"1":5467,"0":5519}}
+[evidence] saved /opt/sahlpay/results/part5_verify_after_restart.json
+
+
+### 5b. checkpoint offsets directory
+> docker compose run --rm --entrypoint sh minio-init -c "mc alias set local http://minio:9000 minioadmin minioadmin >/dev/null && mc ls local/lake/checkpoints/part5_silver_v1/offsets/"
+[2026-12-24 06:44:50 UTC]   684B STANDARD 0
+[2026-12-24 06:45:26 UTC]   696B STANDARD 1
+[2026-12-24 06:52:24 UTC]   696B STANDARD 10
+[2026-12-24 06:52:32 UTC]   696B STANDARD 11
+[2026-12-24 06:52:40 UTC]   696B STANDARD 12
+[2026-12-24 06:53:34 UTC]   696B STANDARD 13
+[2026-12-24 06:53:49 UTC]   696B STANDARD 14
+[2026-12-24 06:45:44 UTC]   696B STANDARD 2
+[2026-12-24 06:45:57 UTC]   696B STANDARD 3
+[2026-12-24 06:46:13 UTC]   696B STANDARD 4
+[2026-12-24 06:46:24 UTC]   696B STANDARD 5
+[2026-12-24 06:46:45 UTC]   696B STANDARD 6
+[2026-12-24 06:47:22 UTC]   696B STANDARD 7
+[2026-12-24 06:52:01 UTC]   696B STANDARD 8
+[2026-12-24 06:52:14 UTC]   696B STANDARD 9
+
+
+### 5c. kafka consumer groups describe
+> docker compose exec -T kafka /opt/kafka/bin/kafka-consumer-groups.sh --bootstrap-server kafka:9092 --describe --all-groups
+
+
+### 6. stop producer
+> docker compose --profile producer stop producer
+
+
+### RECOVERY DEMO FINISHED
+
+### 7. final drain with producer OFF (same checkpoint) -> Kafka offsets fully caught up
+> docker compose exec -T spark-master /opt/spark/bin/spark-submit --master spark://spark-master:7077 --deploy-mode client --driver-memory 1g /opt/sahlpay/spark/streaming/part5_pipeline.py --run-seconds 90 --starting earliest
+Started: ['rejection_sliding', 'gold_kpi', 'device_sessions', 'silver_clean']
+Queries stopped cleanly (checkpoints kept).
+
+
+### 7b. state AFTER final drain
+> docker compose exec -T spark-master /opt/spark/bin/spark-submit --master spark://spark-master:7077 --deploy-mode client --driver-memory 1g /opt/sahlpay/spark/streaming/part5_verify.py --label final_drain --history
+[final_drain] silver_rows=18690 silver_distinct(tx_id,status)=18690 duplicates=0
+[final_drain] gold totals: {'initiated': 149, 'completed': 121, 'rejected': 10, 'windows': 19}
++-------+-------------------+---------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+|version|timestamp          |operation|operationMetrics                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
++-------+-------------------+---------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+|2      |2026-12-24 06:58:37|MERGE    |{numTargetRowsCopied -> 0, numTargetRowsDeleted -> 0, numTargetFilesAdded -> 6, numTargetBytesAdded -> 13348, numTargetBytesRemoved -> 0, numTargetDeletionVectorsAdded -> 0, numTargetRowsMatchedUpdated -> 0, executionTimeMs -> 37971, numTargetRowsInserted -> 10, numTargetRowsMatchedDeleted -> 0, numTargetDeletionVectorsUpdated -> 0, scanTimeMs -> 26871, numTargetRowsUpdated -> 0, numOutputRows -> 10, numTargetDeletionVectorsRemoved -> 0, numTargetRowsNotMatchedBySourceUpdated -> 0, numTargetChangeFilesAdded -> 0, numSourceRows -> 10, numTargetFilesRemoved -> 0, numTargetRowsNotMatchedBySourceDeleted -> 0, rewriteTimeMs -> 2140}|
+|1      |2026-12-24 06:47:10|MERGE    |{numTargetRowsCopied -> 0, numTargetRowsDeleted -> 0, numTargetFilesAdded -> 4, numTargetBytesAdded -> 9077, numTargetBytesRemoved -> 0, numTargetDeletionVectorsAdded -> 0, numTargetRowsMatchedUpdated -> 0, executionTimeMs -> 57118, numTargetRowsInserted -> 9, numTargetRowsMatchedDeleted -> 0, numTargetDeletionVectorsUpdated -> 0, scanTimeMs -> 46027, numTargetRowsUpdated -> 0, numOutputRows -> 9, numTargetDeletionVectorsRemoved -> 0, numTargetRowsNotMatchedBySourceUpdated -> 0, numTargetChangeFilesAdded -> 0, numSourceRows -> 9, numTargetFilesRemoved -> 0, numTargetRowsNotMatchedBySourceDeleted -> 0, rewriteTimeMs -> 6194}    |
+|0      |2026-12-24 06:46:03|WRITE    |{numFiles -> 1, numOutputRows -> 0, numOutputBytes -> 875}                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
++-------+-------------------+---------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+[final_drain] latest offsets file: s3a://lake/checkpoints/part5_silver_v1/offsets/16
+v1
+{"batchWatermarkMs":1798094767000,"batchTimestampMs":1798095495614,"conf":{"spark.sql.streaming.stateStore.providerClass":"org.apache.spark.sql.execution.streaming.state.HDFSBackedStateStoreProvider","spark.sql.streaming.join.stateFormatVersion":"2","spark.sql.streaming.stateStore.compression.codec":"lz4","spark.sql.streaming.stateStore.rocksdb.formatVersion":"5","spark.sql.streaming.statefulOperator.useStrictDistribution":"true","spark.sql.streaming.flatMapGroupsWithState.stateFormatVersion":"2","spark.sql.streaming.multipleWatermarkPolicy":"min","spark.sql.streaming.aggregation.stateFormatVersion":"2","spark.sql.shuffle.partitions":"6"}}
+{"transactions":{"2":6292,"1":6440,"0":6419}}
+[evidence] saved /opt/sahlpay/results/part5_verify_final_drain.json
+
+
+### 7c. kafka end offsets (producer stopped)
+> docker compose exec -T kafka /opt/kafka/bin/kafka-get-offsets.sh --bootstrap-server kafka:9092 --topic transactions
+transactions:0:6419
+transactions:1:6440
+transactions:2:6292
+
+
+### 7d. checkpoint offsets (latest batch)
+> docker compose run --rm --entrypoint sh minio-init -c "mc alias set local http://minio:9000 minioadmin minioadmin >/dev/null && mc cat local/lake/checkpoints/part5_silver_v1/offsets/16"
+v1
+{"batchWatermarkMs":1798094767000,"batchTimestampMs":1798095495614,"conf":{"spark.sql.streaming.stateStore.providerClass":"org.apache.spark.sql.execution.streaming.state.HDFSBackedStateStoreProvider","spark.sql.streaming.join.stateFormatVersion":"2","spark.sql.streaming.stateStore.compression.codec":"lz4","spark.sql.streaming.stateStore.rocksdb.formatVersion":"5","spark.sql.streaming.statefulOperator.useStrictDistribution":"true","spark.sql.streaming.flatMapGroupsWithState.stateFormatVersion":"2","spark.sql.streaming.multipleWatermarkPolicy":"min","spark.sql.streaming.aggregation.stateFormatVersion":"2","spark.sql.shuffle.partitions":"6"}}
+{"transactions":{"2":6292,"1":6440,"0":6419}}
+
+
+### 7e. mirror checkpoint offsets to Kafka consumer group
+> docker compose exec -T spark-master python3 /tmp/mirror_offsets.py --offsets-file /tmp/offsets.txt --bootstrap kafka:9092
+
+
+### 7f. kafka-consumer-groups.sh --describe --group sahlpay-checkpoint-mirror
+> docker compose exec -T kafka /opt/kafka/bin/kafka-consumer-groups.sh --bootstrap-server kafka:9092 --describe --group sahlpay-checkpoint-mirror
+
+Error: Consumer group 'sahlpay-checkpoint-mirror' does not exist.
+
+
+### FINAL DRAIN DONE
+
+### 7f (retry). kafka-consumer-groups.sh --describe --group sahlpay-checkpoint-mirror
+
+GROUP                     TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID     HOST            CLIENT-ID
+sahlpay-checkpoint-mirror transactions    1          6440            6440            0               -               -               -
+sahlpay-checkpoint-mirror transactions    2          6292            6292            0               -               -               -
+docker : 
+At line:1 char:35
++ ... '1'; $out = docker compose exec -T kafka /opt/kafka/bin/kafka-consume ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Consumer group 'sahlpay-checkpoint-mirror' has no active members.
+sahlpay-checkpoint-mirror transactions    0          6419            6419            0               -               -               -
+

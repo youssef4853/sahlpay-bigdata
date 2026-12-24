@@ -1,0 +1,33 @@
+{
+  "generated_at": "2026-12-24T07:25:06.565529+00:00",
+  "host": "spark-master",
+  "data": {
+    "vertices_by_type": {
+      "device": 2098,
+      "wallet": 2147,
+      "merchant": 300
+    },
+    "edges_by_relationship": {
+      "TRANSFERS_TO": 4018,
+      "USES_DEVICE": 2144,
+      "PAYS": 8631
+    },
+    "orphan_edges": 0,
+    "shared_device_pairs": 130,
+    "devices_with_ge_threshold_accounts": 3,
+    "cycles_all": 5,
+    "cycles_min_tx_ge_threshold": 3,
+    "chains_account_account_merchant": 16042,
+    "collector_candidates_in_degree_ge_threshold": 3,
+    "timings_s": {
+      "motif shared_device": 0.497,
+      "motif circular_transfer": 0.509,
+      "motif account_account_merchant": 0.578,
+      "inDegrees": 0.046,
+      "outDegrees": 0.037,
+      "degrees": 0.074,
+      "connectedComponents": 53.782,
+      "pageRank": 14.592
+    }
+  }
+}

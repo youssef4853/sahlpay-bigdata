@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T00:28:57.032749+00:00",
+  "generated_at": "2026-12-24T07:46:11.296948+00:00",
   "host": "spark-master",
   "data": {
     "thresholds": {
@@ -10,7 +10,7 @@
       "component_max_size": 500,
       "cycle_min_edge_tx": 2
     },
-    "components_backend": "dataframe",
+    "components_backend": "graphframes",
     "component_size_distribution_top10": [
       {
         "entity_id": "W-10000",

@@ -1,0 +1,194 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8">
+<title>SahlPay.ma — Rapport de projet Big Data</title>
+<style>
+@page { size: A4; margin: 13mm 13mm 14mm 13mm; }
+* { box-sizing: border-box; }
+body { font-family: "Segoe UI", Arial, sans-serif; font-size: 9.2pt; line-height: 1.34; color: #16233a; margin: 0; }
+h1 { font-size: 18pt; color: #17407d; margin: 0 0 4pt; }
+h2 { font-size: 12.2pt; color: #17407d; border-bottom: 1.5pt solid #17407d; padding-bottom: 2pt; margin: 13pt 0 5pt; break-after: avoid; }
+h3 { font-size: 10pt; color: #23538f; margin: 9pt 0 3pt; break-after: avoid; }
+p, ul, ol { margin: 3pt 0 5pt; }
+ul, ol { padding-left: 16pt; }
+li { margin: 1.5pt 0; }
+code, pre { font-family: Consolas, "Courier New", monospace; background: #f2f4f8; }
+code { font-size: 8.4pt; padding: 0 2px; border-radius: 2px; }
+pre { font-size: 7.6pt; padding: 5pt 7pt; white-space: pre-wrap; border-left: 2pt solid #17407d; margin: 4pt 0; }
+table { border-collapse: collapse; width: 100%; margin: 5pt 0 7pt; font-size: 8.5pt; }
+th, td { border: .6pt solid #b8c4d4; padding: 3pt 5pt; text-align: left; vertical-align: top; }
+th { background: #e8eef7; color: #143563; }
+tr:nth-child(even) td { background: #fafcff; }
+figure { margin: 6pt 0 8pt; break-inside: avoid; text-align: center; }
+figure img { max-height: 62mm; object-fit: contain; border: .5pt solid #ccd6e4; }
+figcaption { font-size: 8pt; color: #53657e; margin-top: 2pt; }
+.note { background: #fff8ea; border-left: 3pt solid #d99626; padding: 5pt 8pt; margin: 6pt 0; break-inside: avoid; }
+.proof { background: #eef7f1; border-left: 3pt solid #2b8a5b; padding: 5pt 8pt; margin: 6pt 0; break-inside: avoid; }
+.title { border-left: 4pt solid #17407d; padding-left: 10pt; margin-bottom: 8pt; }
+.sub { color: #53657e; font-size: 9.5pt; }
+.pagebreak { break-before: page; }
+.small { font-size: 8.2pt; }
+</style></head><body>
+<div class="title">
+<h1>SahlPay.ma — Rapport de projet Big Data</h1>
+<div class="sub">Écosystème Big Data 2 — 5<sup>e</sup> année EMSI, année universitaire 2026–2027<br>
+<b>BENAMAR Youssef</b> &nbsp;·&nbsp; <b>HABET Soukaina</b><br>
+Encadrant : M. Bennani / EMSI &nbsp;·&nbsp; Remis le 24 décembre 2026</div>
+</div>
+<div class="proof"><b>Portée et authenticité des résultats.</b> Ce rapport ne contient
+que des valeurs issues d'exécutions réelles, enregistrées dans <code>results/</code> et
+<code>reports/screenshots/</code>. La chaîne complète a été relancée depuis un environnement
+propre (données régénérées, volumes MinIO et topic Kafka réinitialisés) puis les six parties
+ont été exécutées et documentées. Aucune valeur ni capture n'est inventée.</div>
+<h2>Introduction et architecture</h2>
+<p><b>SahlPay.ma</b> est une plateforme fictive de paiement mobile (paiements P2M par QR et
+transferts P2P) dont l'application transactionnelle repose sur une logique relationnelle
+(PostgreSQL). Les agrégations lourdes, les fenêtres temporelles et l'analyse de graphes sont
+déportées vers une chaîne analytique distribuée afin de ne pas dégrader les paiements temps réel.</p>
+<p><b>Flux :</b> <code>producer.py</code> → Kafka (KRaft, topic <code>transactions</code>, 3 partitions)
+→ Spark 3.5.3 (batch RDD/DataFrame + Structured Streaming) → MinIO <code>lake</code>
+(Bronze / Silver / Gold Delta) → GraphFrames / GraphX → indicateurs de conformité.</p>
+<table class=""><thead><tr><th>Composant</th><th>Version / configuration mesurée</th><th>Preuve</th></tr></thead><tbody><tr><td>Apache Spark</td><td>3.5.3 (Scala 2.12, Java 17), Standalone spark://spark-master:7077</td><td>results/part1_cluster.json</td></tr><tr><td>Cluster</td><td>2 Workers ALIVE, 2 cœurs au total, defaultParallelism = 2</td><td>reports/screenshots/01_master_ui.json / .png</td></tr><tr><td>Kafka</td><td>3.8.0 (KRaft), topic transactions, 3 partitions</td><td>topic_describe.txt</td></tr><tr><td>MinIO / S3A</td><td>bucket lake (s3a://lake), Bronze/Silver/Gold</td><td>11_mc_ls.txt, 02_minio_console.png</td></tr><tr><td>Delta Lake</td><td>delta-spark 3.2.1, table Gold kpi_city_10min</td><td>12_delta_history.txt</td></tr><tr><td>GraphFrames / GraphX</td><td>0.8.3-spark3.5-s_2.12 / spark-graphx_2.12</td><td>results/part6_*.json, 15_graphx_run.log</td></tr></tbody></table>
+<p class="small">Ports hôte remappés dans <code>.env</code> (conflits Windows) : Spark UI <code>18080</code>, MinIO console <code>19001</code> (API <code>19000</code>), Jupyter <code>18888</code>, Kafka <code>19094</code> ; ports internes inchangés (<code>kafka:9092</code>, <code>minio:9000</code>, <code>spark://spark-master:7077</code>).</p>
+<figure><img src="figures/fig_master_ui.png" style="width:78%"><figcaption>Spark Master UI : 2 Workers actifs (capture du 24/12/2026).</figcaption></figure>
+<h2>Partie 1 — Mise en place du cluster et positionnement</h2>
+<p>Le script <code>spark/batch/part1_cluster_check.py</code> a validé la connexion au cluster :
+version <b>3.5.3</b>, master <b><code>spark://spark-master:7077</code></b>, application
+<code>SahlPay-Part1-ClusterCheck</code>, <code>defaultParallelism = 2</code>. Le bucket MinIO
+<code>lake</code> et le topic Kafka <code>transactions</code> (3 partitions) ont été initialisés
+par <code>scripts/init_minio.sh</code> et <code>scripts/init_kafka.sh</code>.</p>
+<h3>Rôles dans ce déploiement</h3>
+<ul>
+<li><b>Driver :</b> processus <code>spark-submit</code> lancé dans <code>spark-master</code> (mode client) ; il crée la <code>SparkSession</code>/<code>SparkContext</code>, construit le DAG et planifie stages/tâches.</li>
+<li><b>Cluster Manager :</b> Spark Standalone (<code>spark://spark-master:7077</code>) qui alloue les ressources des deux workers.</li>
+<li><b>Executors :</b> JVM sur <code>spark-worker-1/2</code> ; exécutent les tâches et gèrent cache et shuffle.</li>
+<li><b>SparkContext :</b> point d'entrée bas niveau reliant le driver au Master et exposant le parallélisme RDD.</li>
+</ul>
+<h3>Deux limites de MapReduce/Hadoop résolues par Spark</h3>
+<ol>
+<li><b>Écritures disque intermédiaires :</b> MapReduce matérialise chaque étape sur HDFS ; Spark enchaîne les transformations en mémoire via le DAG (Partie 2 : <code>filter/map/reduceByKey</code> sans fichier intermédiaire), ce qui réduit les E/S.</li>
+<li><b>Batch seul / itérations coûteuses :</b> l'API unifiée de Spark permet de réutiliser la même logique en batch (Parties 2–3), en streaming Kafka (Parties 4–5) et pour les algorithmes itératifs de graphes (Partie 6), avec mise en cache des DataFrames/RDD.</li>
+</ol>
+<h2>Partie 2 — Traitement batch Spark Core (RDD)</h2>
+<p>Source : <code>s3a://lake/bronze/history/transactions_history.jsonl</code> (50 000 lignes,
+0 ligne corrompue).
+Le script <code>spark/batch/part2_rdd.py</code> réalise <code>textFile</code> + <code>json.loads</code>,
+<code>filter(status == COMPLETED)</code> puis <code>cache()</code>, <code>map + reduceByKey</code> pour le
+total par ville, une passe somme+compteur pour la moyenne, et <code>takeOrdered</code> pour le top 5
+commerçants. Temps mesurés : total par ville = <b>6.855 s</b>
+(2 stages), moyenne = <b>0.954 s</b>,
+top 5 = <b>1.035 s</b>.</p>
+<table class=""><thead><tr><th>Ville</th><th>Montant total (MAD)</th><th>Nb tx COMPLETED</th><th>Moyenne (MAD)</th></tr></thead><tbody><tr><td>Agadir</td><td>352125.29</td><td>1135</td><td>310.24</td></tr><tr><td>Casablanca</td><td>1203677.22</td><td>4456</td><td>270.13</td></tr><tr><td>Fes</td><td>374063.22</td><td>1411</td><td>265.11</td></tr><tr><td>Kenitra</td><td>275087.29</td><td>847</td><td>324.78</td></tr><tr><td>Marrakech</td><td>406648.57</td><td>1462</td><td>278.15</td></tr><tr><td>Meknes</td><td>256871.85</td><td>946</td><td>271.53</td></tr><tr><td>Oujda</td><td>211514.51</td><td>745</td><td>283.91</td></tr><tr><td>Rabat</td><td>554463.51</td><td>2002</td><td>276.95</td></tr><tr><td>Tanger</td><td>425467.27</td><td>1615</td><td>263.45</td></tr><tr><td>Tetouan</td><td>198510.65</td><td>725</td><td>273.81</td></tr></tbody></table>
+<table class=""><thead><tr><th>Marchand</th><th>Nb paiements P2M COMPLETED</th></tr></thead><tbody><tr><td>M-002</td><td>320</td></tr><tr><td>M-007</td><td>197</td></tr><tr><td>M-003</td><td>180</td></tr><tr><td>M-001</td><td>161</td></tr><tr><td>M-029</td><td>159</td></tr></tbody></table>
+<p><b>Transformations vs actions, shuffle, lineage :</b> <code>textFile</code>, <code>map</code>,
+<code>filter</code>, <code>reduceByKey</code>, <code>mapValues</code> sont <i>lazy</i> ; <code>collect</code>,
+<code>count</code> et <code>takeOrdered</code> déclenchent le DAG. <code>reduceByKey</code> crée une
+<i>wide dependency</i> (combine local côté map puis shuffle réseau par clé), d'où des jobs à 2 stages.
+Le lineage (<code>toDebugString()</code>) permet de recalculer uniquement les partitions perdues en cas
+de panne d'un executor.</p>
+<figure><img src="screenshots/04_dag_part2.png" style="width:95%"><figcaption>Spark UI — DAG du job RDD (Partie 2).</figcaption></figure>
+<figure><img src="screenshots/04_stages_part2.png" style="width:95%"><figcaption>Spark UI — Stages du job RDD (Partie 2).</figcaption></figure>
+<div class="pagebreak"></div><h2>Partie 3 — Spark SQL, DataFrames et optimisation Catalyst</h2>
+<p>Les fichiers JSON sont lus avec des <b>schémas explicites</b> (<code>StructType</code>, sans
+inférence) via <code>spark/batch/part3_dataframe.py</code> et <code>spark/utils/schemas.py</code>.
+Les indicateurs par ville sont recalculés avec l'API DataFrame puis avec SQL
+(<code>createOrReplaceTempView</code> + <code>spark.sql</code>) ; les résultats concordent avec la
+Partie 2. La jointure P2M ↔ <code>merchants</code> produit le montant collecté par catégorie et ville.
+Le résultat nettoyé/enrichi est écrit en Parquet dans <code>lake/silver/transactions_history/</code>
+partitionné par <code>city</code> : <b>49063 lignes</b>, 937 lignes
+invalides/dupliquées retirées.</p>
+<table class=""><thead><tr><th>Jeu</th><th>Lignes</th><th>UDF Python — médiane (s)</th><th>Natif when/otherwise — médiane (s)</th></tr></thead><tbody><tr><td>1x</td><td>50000</td><td>0.392</td><td>0.237</td></tr><tr><td>16x</td><td>800000</td><td>3.925</td><td>0.891</td></tr></tbody></table>
+<p>L'expression native est plus rapide : Catalyst/Tungsten l'optimise et la compile en JVM,
+tandis que l'UDF Python impose une sérialisation et des allers-retours JVM ↔ Python pour chaque ligne
+(écart qui s'amplifie sur 800 000 lignes).</p>
+<p><b><code>explain(True)</code> de la jointure :</b> le plan logique, le plan optimisé par Catalyst
+(poussée des filtres <code>type=P2M</code>, <code>status=COMPLETED</code>, vérifications de nullité)
+et le plan physique sont capturés dans <code>reports/screenshots/06_explain.txt</code>. Le plan
+physique observé utilise <b>BroadcastHashJoin</b> (la petite table <code>merchants</code> est
+diffusée à tous les executors) ; avec <code>spark.sql.autoBroadcastJoinThreshold=-1</code>, le
+plan bascule sur une jointure par shuffle (<code>SortMergeJoin</code>).</p>
+<table class=""><thead><tr><th>Critère</th><th>RDD</th><th>DataFrame</th><th>Dataset</th></tr></thead><tbody><tr><td>Abstraction</td><td>Bas niveau (objets Python/JVM)</td><td>Table nommée avec schéma</td><td>Table typée (Scala/Java)</td></tr><tr><td>Optimisation</td><td>Aucune (code utilisateur)</td><td>Catalyst + Tungsten</td><td>Catalyst + Tungsten + Encoders</td></tr><tr><td>Typage</td><td>Runtime</td><td>Runtime (schéma connu)</td><td>Compile-time</td></tr><tr><td>Dans ce projet</td><td>Partie 2 (temps mesurés)</td><td>Parties 3–5 (mesurés)</td><td>Non utilisé en PySpark</td></tr></tbody></table>
+<figure><img src="screenshots/05_dag_part3.png" style="width:95%"><figcaption>Spark UI — DAG du job DataFrame/SQL (Partie 3).</figcaption></figure>
+<figure><img src="screenshots/07_silver_history.png" style="width:95%"><figcaption>MinIO Console — Parquet Silver partitionné par city.</figcaption></figure>
+<h2>Partie 4 — Structured Streaming depuis Kafka</h2>
+<p><code>spark/streaming/part4_streaming.py</code> lit le topic <code>transactions</code>
+(<code>readStream.format("kafka")</code>), parse <code>value</code> avec <code>from_json</code> et le
+schéma explicite de la Partie 3, puis alimente quatre sorties : sink console en mode <code>append</code>
+(flux brut), fichiers JSON Bronze dans <code>lake/bronze/transactions_raw/</code> avec checkpoint
+dédié, agrégations ville/statut en mode <code>complete</code>, et fenêtre tumbling avec
+<b>watermark de 10 minutes</b> sur <code>event_time</code>.</p>
+<p><b>Concepts :</b> Structured Streaming modélise un flux comme une <i>table infinie</i> ; le mode
+<i>micro-batch</i> (trigger <code>processingTime</code>) traite périodiquement de petits lots,
+contrairement au mode continu (latence plus basse, support limité). Modes de sortie :
+<code>append</code> (nouvelles lignes uniquement), <code>update</code> (lignes modifiées) et
+<code>complete</code> (table d'agrégation complète à chaque lot). Le watermark
+(<code>max(event_time) − 10 min</code>) borne l'état et écarte les événements trop tardifs.</p>
+<div class="proof"><b>Preuves mesurées :</b> plusieurs micro-batches console successifs
+(<code>08_console_batches.txt</code>), fichiers JSON Bronze (<code>09_bronze.txt</code>) et listing
+MinIO (<code>11_mc_ls.txt</code>). Pour le watermark, <code>scripts/inject_late_event.py</code> a
+émis un événement « courant » à <code>06:41:09Z</code> (watermark ≈ <code>06:31:09Z</code>) puis un
+événement volontairement en retard de 15 minutes à <code>06:26:09Z</code>. Les lignes
+<code>[PROGRESS late_demo]</code> montrent <code>min=06:26:09Z</code> avec
+<code>watermark=06:31:29Z</code> et <code>droppedByWatermark=3</code> : l'événement tardif est
+effectivement écarté (<code>10_late_event.txt</code>).</div>
+<div class="pagebreak"></div><h2>Partie 5 — Pipeline de production, exactly-once et reprise</h2>
+<p><code>spark/streaming/part5_pipeline.py</code> enchaîne : nettoyage et dédoublonnage
+<code>dropDuplicates(["tx_id","status"])</code> avec watermark 10 min ; enrichissement
+stream-statique avec <code>merchants</code> + <code>amount_band</code> ; écriture Silver Parquet
+<code>lake/silver/transactions_clean/</code> partitionnée par <code>city</code> et <code>date</code> ;
+fenêtres tumbling 10 min (volume/total par ville), sliding 10 min / pas 5 min (taux de rejet) et
+session 5 min par <code>device_id</code> ; enfin écriture Gold Delta
+<code>lake/gold/kpi_city_10min/</code> (upsert idempotent).</p>
+<table class=""><thead><tr><th>Indicateur (vérification finale)</th><th>Valeur mesurée</th></tr></thead><tbody><tr><td>Silver transactions_clean</td><td>18690 lignes, 18690 distinctes (doublons = 0)</td></tr><tr><td>Gold Delta kpi_city_10min</td><td>19 fenêtres — initiated=149, completed=121, rejected=10</td></tr><tr><td>Dernier fichier d&#x27;offsets checkpoint</td><td>&lt;code&gt;s3a://lake/checkpoints/part5_silver_v1/offsets/16&lt;/code&gt;</td></tr></tbody></table>
+<p>L'historique transactionnel de la table Delta (<code>DESCRIBE HISTORY</code>, versions
+<code>WRITE</code> / <code>MERGE</code>) est capturé dans <code>reports/screenshots/12_delta_history.txt</code>.</p>
+<div class="proof"><b>Preuve de reprise après panne (séquence complète dans
+<code>13_recovery.txt</code>) :</b> après un premier lot, le pipeline est arrêté proprement
+(<code>offsets/7</code>, <code>silver_rows=7535</code>, doublons = 0). Le producteur continue pendant
+2 minutes avec le pipeline à l'arrêt : les offsets Kafka passent de 10 900 à 13 372. Le pipeline
+redémarre avec le <b>même checkpoint</b> (les offsets du checkpoint priment sur <code>--starting</code>)
+et récupère la production accumulée : <code>offsets/14</code> puis <code>offsets/16</code>,
+<code>silver_rows=18690</code>, doublons = 0. Après un dernier passage à producteur arrêté, les
+offsets du checkpoint <code>{0: 6419, 1: 6440, 2: 6292}</code> correspondent exactement aux offsets
+de fin de Kafka ; le groupe miroir <code>sahlpay-checkpoint-mirror</code> affiche <code>LAG = 0</code>
+sur les 3 partitions (<code>14_consumer_groups.txt</code>). Aucune perte ni duplication.</p></div>
+<h3>Argumentation exactly-once</h3>
+<p>La garantie repose sur trois éléments : (1) une source Kafka rejouable par offsets, (2) des
+checkpoints Structured Streaming qui sauvegardent offsets <i>et</i> état des opérateurs stateful,
+(3) un sink idempotent ou transactionnel (Parquet avec commit log, Delta Lake avec journal
+transactionnel et <code>MERGE</code>). Le sink console n'offre pas cette garantie : il n'est ni
+idempotent ni transactionnel. Enfin, les événements plus anciens que le watermark sont écartés, et
+l'état de déduplication est borné par ce watermark (variante
+<code>dropDuplicatesWithinWatermark</code> disponible en Spark 3.5).</p>
+<div class="pagebreak"></div><h2>Partie 6 — GraphFrames, GraphX et détection de structures inhabituelles</h2>
+<h3>Modèle du graphe</h3>
+<p><code>graphframes/graph_builder.py</code> construit, à partir de Silver et du référentiel
+<code>merchants</code>, un multi-graphe orienté dont les arêtes agrègent compte et montant total :
+<b>2147 wallets</b>, <b>2098 devices</b>,
+<b>300 merchants</b> ; arêtes : <b>2144 USES_DEVICE</b>
+(wallet → device), <b>8631 PAYS</b> (wallet → merchant),
+<b>4018 TRANSFERS_TO</b> (wallet → wallet) ;
+<b>0 arête orpheline exclue</b>
+(<code>results/part6_graph_build.json</code>).</p>
+<h3>Analyse GraphFrames (PySpark)</h3><p><code>graphframes/graph_analysis.py</code> applique <code>GraphFrame.find()</code> pour trois motifs (appareil partagé, cycle de transferts, chaîne compte → compte → marchand), calcule les degrés entrants/sortants, les composantes connexes et PageRank. Temps mesurés sur le graphe de transferts : <code>motif shared_device</code> = <b>0.497 s</b>, <code>motif circular_transfer</code> = <b>0.509 s</b>, <code>motif account_account_merchant</code> = <b>0.578 s</b>, <code>inDegrees</code> = <b>0.046 s</b>, <code>outDegrees</code> = <b>0.037 s</b>, <code>degrees</code> = <b>0.074 s</b>, <code>connectedComponents</code> = <b>53.782 s</b>, <code>pageRank</code> = <b>14.592 s</b> (<code>results/part6_graphframes.json</code>).</p>
+<h3>Analyse GraphX (Scala)</h3>
+<p>L'application <code>SahlPayGraphX</code> (<code>graphx/src/main/scala/SahlPayGraphX.scala</code>,
+compilée avec <code>sbt package</code> en <code>sahlpay-graphx_2.12-1.0.0.jar</code>) convertit les
+mêmes tables Parquet en <code>VertexId</code> numériques (<code>Long</code>) et construit
+<code>Graph(vertices, edges)</code> sur le graphe de transferts, puis calcule <code>degrees</code>,
+<code>connectedComponents</code> et <code>pageRank</code>. Le journal d'exécution complet est
+conservé dans <code>reports/screenshots/15_graphx_run.log</code>.</p>
+<div class="proof"><b>Comparaison GraphFrames / GraphX (mesurée, <code>results/part6_comparison.json</code>) :</b> degrés comparés = 1985, écarts = <b>0</b> ; composantes connexes = 169 (GraphFrames) vs 169 (GraphX), écarts d'appartenance = <b>0</b> ; chevauchement du top-20 PageRank = <b>20/20</b>. Les valeurs absolues de PageRank ne sont pas directement comparables (normalisations différentes) ; seul le classement est confronté. GraphFrames offre une API DataFrame/SQL expressive (motifs <code>find()</code>) tandis que GraphX opère au niveau RDD et reste plus bas niveau.</div>
+<table class=""><thead><tr><th>Algorithme</th><th>GraphFrames (s)</th><th>GraphX (s)</th></tr></thead><tbody><tr><td>degrees</td><td>0.074</td><td>0.742</td></tr><tr><td>connectedComponents</td><td>53.782</td><td>2.886</td></tr><tr><td>pageRank</td><td>14.592</td><td>11.626</td></tr></tbody></table>
+<h3>Détection d'anomalies et validation</h3>
+<p>Seuils explicites (<code>graphframes/thresholds.json</code>) : <code>shared_device_min_accounts = 4</code>, <code>collector_min_senders = 20</code>, <code>collector_max_avg_amount = 100.0</code>, <code>component_min_size = 20</code>, <code>component_max_size = 500</code>, <code>cycle_min_edge_tx = 2</code>.</p>
+<table class=""><thead><tr><th>Scénario injecté</th><th>Injectés</th><th>Détectés</th><th>TP</th><th>FP</th><th>Recall</th><th>Précision</th></tr></thead><tbody><tr><td>shared_device</td><td>3</td><td>3</td><td>3</td><td>0</td><td>1.0</td><td>1.0</td></tr><tr><td>collector</td><td>3</td><td>3</td><td>3</td><td>0</td><td>1.0</td><td>1.0</td></tr><tr><td>circular_transfer</td><td>3</td><td>3</td><td>3</td><td>0</td><td>1.0</td><td>1.0</td></tr><tr><td>large_component</td><td>3</td><td>3</td><td>3</td><td>0</td><td>1.0</td><td>1.0</td></tr></tbody></table>
+<p>Les indicateurs, motifs et cas suspects sont exportés en Parquet partitionné par <code>anomaly_type</code> sous <code>lake/gold/graph_analysis/</code>, avec les KPI du tableau de bord conformité sous <code>lake/gold/graph_analysis_metrics/</code> (<code>results/part6_anomalies.json</code>). Une analyse de sensibilité sur 14 combinaisons de seuils est également enregistrée dans ce même fichier (par exemple <code>cycle_min_edge_tx=1</code> fait passer les détections de 3 à 5, dont 2 faux positifs, contre 3/3 à partir de 2).</p>
+<figure><img src="figures/fig_suspicious_subgraph.png" style="width:88%"><figcaption>Visualisation d'un sous-graphe suspect (générée par anomaly_detection.py).</figcaption></figure>
+<div class="note"><b>Centralité ≠ fraude.</b> Un score PageRank élevé ou un fort degré entrant signale un hub ou un collecteur potentiel : il sert à prioriser une revue de conformité, pas à prouver automatiquement une fraude.</div>
+<h2>Résultats, limites et conclusion</h2><ul>
+<li>Cluster Spark 3.5.3 avec 2 workers (2 cœurs), Kafka <code>transactions</code> à 3 partitions, bucket MinIO <code>lake</code>.</li>
+<li>Batch : 50 000 transactions ; agrégats RDD par ville (6.855 s) et top 5 marchands ; UDF vs natif (3.925 s vs 0.891 s sur 800 000 lignes) ; <code>explain(True)</code> et Silver Parquet (49063 lignes) capturés.</li>
+<li>Streaming : Bronze/checkpoints, preuve watermark (15 min en retard écartée), Silver 18690 lignes sans doublons, Gold Delta (19 fenêtres), reprise après 2 min d'arrêt avec <code>LAG=0</code>.</li>
+<li>Graphes : 4545 sommets et 14793 arêtes ; motifs GraphFrames, métriques GraphX, comparaison et détection des scénarios injectés.</li>
+</ul><p><b>Limites :</b> données synthétiques et seuils calibrés sur ces scénarios ; cluster mono-machine à 2 cœurs (contrainte mémoire sur les algorithmes itératifs) ; la console n'est pas un sink exactly-once et le watermark écarte les événements trop tardifs par conception.</p>
+<p><b>Conclusion :</b> le projet fournit une chaîne Big Data complète et reproductible — ingestion Kafka, traitement Spark batch/streaming, stockage médaillon MinIO, indicateurs Delta Lake et analyse de graphes GraphFrames/GraphX — dont chaque étape est appuyée par des mesures et des preuves d'exécution réelles jointes au dépôt (<code>results/</code>, <code>reports/screenshots/</code>).</p>
+</body></html>

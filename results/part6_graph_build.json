@@ -1,0 +1,18 @@
+{
+  "generated_at": "2026-12-24T07:02:49.438101+00:00",
+  "host": "spark-master",
+  "data": {
+    "silver_path": "s3a://lake/silver/transactions_history",
+    "vertices_by_type": {
+      "wallet": 2147,
+      "device": 2098,
+      "merchant": 300
+    },
+    "edges_by_relationship": {
+      "USES_DEVICE": 2144,
+      "PAYS": 8631,
+      "TRANSFERS_TO": 4018
+    },
+    "orphan_edges_excluded": 0
+  }
+}

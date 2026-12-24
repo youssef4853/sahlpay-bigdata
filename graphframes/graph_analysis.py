@@ -31,7 +31,12 @@ def timed(label, fn, timings):
 
 def main():
     spark = get_spark("SahlPay-Part6-GraphFrames")
-    spark.sparkContext.setCheckpointDir(lake("checkpoints", "graphframes_cc"))   # required by connectedComponents
+    # GraphFrames' iterative connectedComponents builds a deeply nested logical plan; Spark's
+    # SQLExecution.explainString materialises that plan for the event log, which can exhaust the
+    # driver heap. Cap the plan string length (Spark 3.5 conf) without changing the algorithm.
+    spark.conf.set("spark.sql.maxPlanStringLength", "2000")
+    # required by connectedComponents; must be shared by driver and executors (S3A on MinIO)
+    spark.sparkContext.setCheckpointDir(os.environ.get("GRAPHFRAMES_CHECKPOINT_DIR", lake("checkpoints", "graphframes_cc")))
     t = Thresholds.load()
     res, timings = {}, []
 
@@ -79,6 +84,9 @@ def main():
     res["chains_account_account_merchant"] = chains.count()
     print("=== merchants most often at the end of a transfer->payment chain ===")
     chains.groupBy("merchant").count().orderBy(F.col("count").desc()).show(10)
+    # release cached motif DataFrames before the iterative connectedComponents / pageRank algorithms
+    for df in (shared, cycles, chains):
+        df.unpersist()
 
     # ---- 3. degrees on the transfer graph + collector candidates --------------------------------------------
     inn = timed("inDegrees", lambda: tg.inDegrees.cache(), timings); inn.count()

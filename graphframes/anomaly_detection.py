@@ -271,6 +271,9 @@ def main():
     a = ap.parse_args()
     t = Thresholds.load(a.thresholds, dict(s.split("=") for s in a.set))
     spark = get_spark("SahlPay-Part6-AnomalyDetection")
+    # GraphFrames connectedComponents creates a deeply nested plan; cap its stringified length to avoid
+    # driver OOM during SQLExecution.explainString (same mitigation as graph_analysis.py).
+    spark.conf.set("spark.sql.maxPlanStringLength", "2000")
     vertices = spark.read.parquet(lake("gold", "graph", "vertices"))
     edges = spark.read.parquet(lake("gold", "graph", "edges")).cache()
 

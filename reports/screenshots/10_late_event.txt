@@ -1,0 +1,17 @@
+sent CURRENT event  event_time=2026-12-24T06:41:09Z  -> watermark will become ~2026-12-24T06:31:09Z
+sent LATE event     event_time=2026-12-24T06:26:09Z  (15 min behind; older than the watermark => dropped)
+
+[PROGRESS late_demo] batch=0 rows_in=2 eventTime={'avg': '2026-12-24T06:40:28.000Z', 'max': '2026-12-24T06:40:28.000Z', 'min': '2026-12-24T06:40:28.000Z', 'watermark': '1970-01-01T00:00:00.000Z'} droppedByWatermark=0 stateRows=1
+[PROGRESS late_demo] batch=1 rows_in=487 eventTime={'avg': '2026-12-24T06:40:15.648Z', 'max': '2026-12-24T06:40:52.000Z', 'min': '2026-12-24T06:25:54.000Z', 'watermark': '2026-12-24T06:30:28.000Z'} droppedByWatermark=0 stateRows=49
+[PROGRESS late_demo] batch=2 rows_in=160 eventTime={'avg': '2026-12-24T06:40:32.350Z', 'max': '2026-12-24T06:40:59.000Z', 'min': '2026-12-24T06:26:37.000Z', 'watermark': '2026-12-24T06:30:52.000Z'} droppedByWatermark=2 stateRows=52
+[PROGRESS late_demo] batch=3 rows_in=204 eventTime={'avg': '2026-12-24T06:40:29.235Z', 'max': '2026-12-24T06:41:09.000Z', 'min': '2026-12-24T06:26:52.000Z', 'watermark': '2026-12-24T06:30:59.000Z'} droppedByWatermark=4 stateRows=57
+[PROGRESS late_demo] batch=4 rows_in=207 eventTime={'avg': '2026-12-24T06:40:42.396Z', 'max': '2026-12-24T06:41:19.000Z', 'min': '2026-12-24T06:26:30.000Z', 'watermark': '2026-12-24T06:31:09.000Z'} droppedByWatermark=3 stateRows=60
+[PROGRESS late_demo] batch=5 rows_in=203 eventTime={'avg': '2026-12-24T06:41:06.467Z', 'max': '2026-12-24T06:41:29.000Z', 'min': '2026-12-24T06:29:15.000Z', 'watermark': '2026-12-24T06:31:19.000Z'} droppedByWatermark=1 stateRows=60
+[PROGRESS late_demo] batch=6 rows_in=205 eventTime={'avg': '2026-12-24T06:41:11.658Z', 'max': '2026-12-24T06:41:39.000Z', 'min': '2026-12-24T06:26:09.000Z', 'watermark': '2026-12-24T06:31:29.000Z'} droppedByWatermark=3 stateRows=62
+[PROGRESS late_demo] batch=7 rows_in=204 eventTime={'avg': '2026-12-24T06:41:21.519Z', 'max': '2026-12-24T06:41:49.000Z', 'min': '2026-12-24T06:27:02.000Z', 'watermark': '2026-12-24T06:31:39.000Z'} droppedByWatermark=2 stateRows=65
+[PROGRESS late_demo] batch=8 rows_in=202 eventTime={'avg': '2026-12-24T06:41:31.826Z', 'max': '2026-12-24T06:41:59.000Z', 'min': '2026-12-24T06:27:41.000Z', 'watermark': '2026-12-24T06:31:49.000Z'} droppedByWatermark=2 stateRows=67
+[PROGRESS late_demo] batch=9 rows_in=208 eventTime={'avg': '2026-12-24T06:41:29.076Z', 'max': '2026-12-24T06:42:09.000Z', 'min': '2026-12-24T06:27:48.000Z', 'watermark': '2026-12-24T06:31:59.000Z'} droppedByWatermark=3 stateRows=68
+[PROGRESS late_demo] batch=10 rows_in=204 eventTime={'avg': '2026-12-24T06:41:58.264Z', 'max': '2026-12-24T06:42:19.000Z', 'min': '2026-12-24T06:29:15.000Z', 'watermark': '2026-12-24T06:32:09.000Z'} droppedByWatermark=2 stateRows=69
+[PROGRESS late_demo] batch=11 rows_in=203 eventTime={'avg': '2026-12-24T06:41:57.940Z', 'max': '2026-12-24T06:42:29.000Z', 'min': '2026-12-24T06:27:30.000Z', 'watermark': '2026-12-24T06:32:19.000Z'} droppedByWatermark=3 stateRows=70
+[PROGRESS late_demo] batch=12 rows_in=203 eventTime={'avg': '2026-12-24T06:41:57.753Z', 'max': '2026-12-24T06:42:39.000Z', 'min': '2026-12-24T06:27:49.000Z', 'watermark': '2026-12-24T06:32:29.000Z'} droppedByWatermark=3 stateRows=71
+[PROGRESS late_demo] batch=13 rows_in=203 eventTime={'avg': '2026-12-24T06:42:14.822Z', 'max': '2026-12-24T06:42:49.000Z', 'min': '2026-12-24T06:29:17.000Z', 'watermark': '2026-12-24T06:32:39.000Z'} droppedByWatermark=2 stateRows=71

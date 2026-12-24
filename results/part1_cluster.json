@@ -1,0 +1,11 @@
+{
+  "generated_at": "2026-12-24T06:35:37.140088+00:00",
+  "host": "spark-master",
+  "data": {
+    "spark_version": "3.5.3",
+    "master": "spark://spark-master:7077",
+    "app_name": "SahlPay-Part1-ClusterCheck",
+    "default_parallelism": 2,
+    "ui": "http://spark-master:4040"
+  }
+}

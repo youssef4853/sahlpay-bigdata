@@ -1,0 +1,39 @@
+{
+  "generated_at": "2026-12-24T07:28:12.027855+00:00",
+  "host": "spark-master",
+  "data": {
+    "degrees": {
+      "vertices_graphframes": 1985,
+      "vertices_graphx": 1985,
+      "only_in_graphframes": 0,
+      "only_in_graphx": 0,
+      "compared": 1985,
+      "mismatches": 0
+    },
+    "components": {
+      "vertices_compared": 2147,
+      "membership_mismatches": 0,
+      "components_graphframes": 169,
+      "components_graphx": 169
+    },
+    "pagerank": {
+      "top_k": 20,
+      "overlap": 20
+    },
+    "timings_graphframes_s": {
+      "motif shared_device": 0.497,
+      "motif circular_transfer": 0.509,
+      "motif account_account_merchant": 0.578,
+      "inDegrees": 0.046,
+      "outDegrees": 0.037,
+      "degrees": 0.074,
+      "connectedComponents": 53.782,
+      "pageRank": 14.592
+    },
+    "timings_graphx_s": {
+      "connectedComponents": 2.886305144,
+      "pageRank": 11.626296666,
+      "degrees": 0.741630686
+    }
+  }
+}

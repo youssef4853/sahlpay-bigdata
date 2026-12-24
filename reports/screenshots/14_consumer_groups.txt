@@ -1,0 +1,4 @@
+GROUP                     TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID     HOST            CLIENT-ID
+sahlpay-checkpoint-mirror transactions    1          6440            6440            0               -               -               -
+sahlpay-checkpoint-mirror transactions    2          6292            6292            0               -               -               -
+sahlpay-checkpoint-mirror transactions    0          6419            6419            0               -               -               -
